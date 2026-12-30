@@ -1,0 +1,2538 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>Ordenanza N° 15.398-2026 — Código de Ocupación del Suelo de Luján de Cuyo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Briefing style palette */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic & data tokens */
+      --positive: #1f6b47;
+      --positive-bg: #e7f4ed;
+      --warning: #8a5300;
+      --warning-bg: #fdf1d6;
+      --error-bg: #fbeae8;
+      --secondary-bg: #e9f1f4;
+      --tag-bg: #f5e6c4;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Dashboard / Tool Type Scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape & Rules */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --badge-radius: 2px;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --row-border: 1px solid var(--outline-variant);
+      --btn-border: 1px solid var(--data-context);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Masthead & Dossier Bar */
+    .masthead {
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--section-rule);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 72ch;
+    }
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* Section Navigation Strip */
+    .module-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .nav-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .nav-btn .index-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .nav-btn.active .index-num {
+      color: var(--primary-container);
+    }
+
+    /* Top KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: block;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.85rem;
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .figure-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Section Panels */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .section-block.hidden-panel {
+      display: none;
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-lead {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 72ch;
+    }
+
+    /* Two-column workbench */
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .workbench-wide {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Controls & Inputs */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-right: var(--card-border);
+      border-bottom: var(--card-border);
+      border-left: var(--card-border);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+    .control-input, .control-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--btn-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .control-select {
+      padding-right: var(--space-xl);
+    }
+    .control-input:hover, .control-select:hover {
+      box-shadow: 0 0 0 1px var(--secondary);
+    }
+    .control-input:focus-visible, .control-select:focus-visible {
+      outline: 2px solid var(--secondary);
+      outline-offset: 1px;
+    }
+
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-size: 0.875rem;
+      padding: var(--space-xs) 0;
+    }
+    .check-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      border: var(--btn-border);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .preset-btn {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--btn-border);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--secondary);
+    }
+    .preset-btn:hover, .preset-btn.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Badges & Status Chips */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .status-ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .status-cond {
+      background: var(--warning-bg);
+      color: var(--tertiary);
+    }
+    .status-no {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .status-info {
+      background: var(--secondary-bg);
+      color: var(--secondary);
+    }
+    .code-chip {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: var(--badge-radius);
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      cursor: pointer;
+      border: none;
+    }
+    .code-chip:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      position: sticky;
+      top: 0;
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--row-border);
+      vertical-align: top;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody tr:hover {
+      background: var(--background);
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Conditioning Detail Box */
+    .cond-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .cond-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 3px solid var(--data-2);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .cond-card.selected {
+      border-left-color: var(--secondary);
+      background: var(--secondary-bg);
+    }
+
+    /* Parameter Output Cards & SVG Lot Diagram */
+    .card-wrapper { container-type: inline-size; }
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .metric-mini {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .metric-mini .m-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.5rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+    .svg-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      min-height: 240px;
+      display: block;
+    }
+
+    /* Spec List */
+    .spec-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .spec-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .spec-item strong {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 2px;
+    }
+
+    /* Articles & Districts Viewer */
+    .article-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .article-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--row-border);
+      padding-bottom: var(--space-sm);
+    }
+    .article-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      margin: 0;
+    }
+    .district-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .callout-note {
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.875rem;
+    }
+    .callout-warn {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--data-2);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .inline-toast {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--positive-bg);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .inline-toast.visible { display: inline-block; }
+
+    .site-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @container (max-width: 480px) {
+      .metrics-strip { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .workbench, .workbench-wide {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+      .slider-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">COS 2026</span>
+          <span class="dossier-meta">Ordenanza N° 15.398-2026 · HCD Luján de Cuyo, Mendoza · Sancionada 10/12/2026</span>
+        </div>
+        <span class="dossier-meta">PMOT Ord. 13.495/19 · Ley 8.051 &amp; Ley 8.999</span>
+      </div>
+      <h1 class="title">Código de Ocupación del Suelo — Consulta y Calculadoras</h1>
+      <p class="standfirst">Plataforma técnica interactiva para evaluar compatibilidad de usos (Anexo 2), parámetros urbanísticos por zona, requerimientos de estacionamiento y articulado vigente de Luján de Cuyo.</p>
+      <div class="masthead-actions">
+        <button type="button" class="btn btn-primary" onclick="exportDossierReport()">Exportar informe técnico (.txt)</button>
+        <button type="button" class="btn btn-secondary" onclick="resetAllState(this)">Restablecer valores</button>
+        <span id="status-toast" class="inline-toast" role="status" aria-live="polite"></span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <span class="figure-label">Zonas Tipificadas (Art. 3.5 / 4.2.1)</span>
+          <div class="figure-value">40</div>
+          <p class="figure-note">Urbanas, suburbanas, rurales irrigadas y de secano, industriales y regímenes especiales.</p>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Línea de Base Instrumentos</span>
+          <div class="figure-value">Ord. 14.517/23</div>
+          <p class="figure-note">Referencia base (Art. 2.1) para calcular CAU, DCA y Compensación de Tierras (Ord. 15.288/26).</p>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Prioridad Territorial (Art. 6°)</span>
+          <div class="figure-value">Ord. 13.893/21</div>
+          <p class="figure-note">Aplicación prioritaria en Las Compuertas, El Carrizal, Ugarteche, Potrerillos, Alto Agrelo y Costa Flores.</p>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Módulo PMR (Ley 24.314)</span>
+          <div class="figure-value">22,75 m²</div>
+          <p class="figure-note">6,50 m × 3,50 m obligatorios dentro del predio, próximos a los accesos (Art. 14.4.b).</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- MODULE NAVIGATION -->
+    <nav class="module-nav" aria-label="Módulos de consulta">
+      <button type="button" class="nav-btn active" id="tab-btn-usos" onclick="switchModule('usos')">
+        <span class="index-num">01</span> Compatibilidad de Usos (Anexo 2)
+      </button>
+      <button type="button" class="nav-btn" id="tab-btn-parametros" onclick="switchModule('parametros')">
+        <span class="index-num">02</span> Ficha y Calculadora Urbanística
+      </button>
+      <button type="button" class="nav-btn" id="tab-btn-estacionamiento" onclick="switchModule('estacionamiento')">
+        <span class="index-num">03</span> Calculadora de Estacionamiento
+      </button>
+      <button type="button" class="nav-btn" id="tab-btn-articulado" onclick="switchModule('articulado')">
+        <span class="index-num">04</span> Visor de Articulado y Distritos
+      </button>
+    </nav>
+
+    <!-- MODULE 1: USOS DEL SUELO (ANEXO 2) -->
+    <section id="panel-usos" class="section-block" aria-labelledby="h-usos">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">01 · Anexo 2</span>
+          <span class="dossier-meta">Planillas de Usos del Suelo por Distritos y Códigos de Condicionamiento</span>
+        </div>
+        <span class="dossier-meta" id="usos-count-meta">Mostrando resultados</span>
+      </div>
+      <div>
+        <h2 id="h-usos" class="section-heading">Buscador de Compatibilidad de Usos del Suelo</h2>
+        <p class="section-lead">Filtre por distrito, zona urbanística, categoría o palabra clave. Haga clic sobre cualquier código numérico (21 a 228) para inspeccionar su condicionamiento normativo.</p>
+      </div>
+
+      <div class="workbench">
+        <aside class="aside-box" aria-label="Filtros de compatibilidad">
+          <div class="field-group">
+            <label for="usos-search" class="field-label">Buscar actividad o rubro</label>
+            <input id="usos-search" type="text" class="control-input" placeholder="Ej. bodega, hotel, vivienda, bar, clínica…" oninput="onUsosFilterChange()">
+          </div>
+
+          <div class="field-group">
+            <label for="usos-district" class="field-label">Distrito / Planilla (Anexo 2)</label>
+            <select id="usos-district" class="control-select" onchange="onDistrictChange()">
+              <option value="ALL">Todos los distritos relevados</option>
+              <option value="Ciudad">Ciudad (Planilla 3/5)</option>
+              <option value="La Puntilla">La Puntilla (Planilla 1/5)</option>
+              <option value="Perdriel">Perdriel (Planilla 1/5)</option>
+              <option value="Ugarteche">Ugarteche (Planilla 1/5)</option>
+              <option value="Vertiente del Pedemonte">Vertiente del Pedemonte (Planilla 2/5)</option>
+              <option value="Vistalba">Vistalba (Planilla 3/5)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="usos-zone" class="field-label">Zona específica</label>
+            <select id="usos-zone" class="control-select" onchange="onUsosFilterChange()">
+              <option value="ALL">Todas las zonas del distrito</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="usos-category" class="field-label">Grupo / Rubro</label>
+              <select id="usos-category" class="control-select" onchange="onUsosFilterChange()">
+                <option value="ALL">Todos los rubros</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="usos-status" class="field-label">Condición</label>
+              <select id="usos-status" class="control-select" onchange="onUsosFilterChange()">
+                <option value="ALL">Todas</option>
+                <option value="1">Permitido (1)</option>
+                <option value="COND">Condicionado (21–228)</option>
+                <option value="3">No permitido (3)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="usos-code-filter" class="field-label">Código de condicionamiento</label>
+            <select id="usos-code-filter" class="control-select" onchange="onUsosFilterChange()">
+              <option value="ALL">Cualquier código</option>
+            </select>
+          </div>
+
+          <div class="callout-note">
+            <strong>Criterio de prioridad (Art. 3.4.1 / Tabla 1):</strong> Si una parcela tiene frente o abarca 2 o más zonas, prevalece la zona asignada por Tabla 1 (ej. ZPRIL prevalece sobre ZAGT/ZC/ZCM/ZR; ZREN y ZREP prevalecen sobre zonas municipales). Al fraccionar en zona frentista sin profundidad definida, mantienen esa zona solo los lotes frentistas a la calle original.
+          </div>
+        </aside>
+
+        <div class="section-block">
+          <!-- Conditioning inspector -->
+          <div class="figure-card">
+            <span class="figure-label">Desglose de Condicionamientos (21 a 228 · Anexo 2)</span>
+            <p class="field-hint" style="margin: var(--space-xs) 0 var(--space-sm) 0;">Seleccione un código en la tabla o en el listado inferior para ver su alcance normativo según la Ordenanza N° 15.398-2026.</p>
+            <div id="cond-inspector" class="cond-grid"></div>
+          </div>
+
+          <!-- Results Table -->
+          <div class="table-wrap" style="max-height: 540px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Distrito</th>
+                  <th>Rubro / Uso específico</th>
+                  <th>Zona</th>
+                  <th>Estado</th>
+                  <th>Códigos</th>
+                </tr>
+              </thead>
+              <tbody id="usos-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: FICHA Y CALCULADORA URBANISTICA -->
+    <section id="panel-parametros" class="section-block hidden-panel" aria-labelledby="h-parametros">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">02 · Artículos 3°, 5°, 7° y Anexo 1</span>
+          <span class="dossier-meta">Indicadores Urbanísticos, F.O.S. Remanente, Vacíos Urbanos y C.T.D.</span>
+        </div>
+        <span class="dossier-meta" id="param-zone-tag">ZAGT</span>
+      </div>
+      <div>
+        <h2 id="h-parametros" class="section-heading">Ficha y Calculadora de Parámetros Urbanísticos</h2>
+        <p class="section-lead">Consulte los indicadores oficiales del Artículo 5° por zona y simule ocupación máxima (F.O.S.), retiros reglamentarios, F.O.S. Remanente, F.O.T. y densidad en conjuntos inmobiliarios.</p>
+      </div>
+
+      <div class="preset-row" aria-label="Escenarios predefinidos">
+        <button type="button" class="preset-btn" onclick="loadParamPreset('chacras_r4')">Chacras / Residencial 3 (350 m²)</button>
+        <button type="button" class="preset-btn" onclick="loadParamPreset('vistalba_rvit')">Reserva Vitivinícola (6.000 m²)</button>
+        <button type="button" class="preset-btn" onclick="loadParamPreset('pet1_oficina')">Parque Empresarial ZPET 1 (2.500 m²)</button>
+        <button type="button" class="preset-btn" onclick="loadParamPreset('vacio_urbano')">Vacío Urbano Privado ZCM4 (2.400 m²)</button>
+        <button type="button" class="preset-btn" onclick="loadParamPreset('lote_chico')">Lote preexistente menor a mínima (Art. 7°)</button>
+      </div>
+
+      <div class="workbench">
+        <aside class="aside-box" aria-label="Parámetros del terreno">
+          <div class="field-group">
+            <label for="param-zone" class="field-label">Zona Urbanística (Art. 5°)</label>
+            <select id="param-zone" class="control-select" onchange="onParamChange()"></select>
+          </div>
+
+          <div class="field-group">
+            <label for="param-area-num" class="field-label">Superficie del terreno (m²)</label>
+            <div class="slider-pair">
+              <input id="param-area-range" type="range" min="150" max="25000" step="50" value="1000" oninput="syncAreaFromSlider(this.value)">
+              <input id="param-area-num" type="number" class="control-input" min="50" max="500000" step="10" value="1000" oninput="syncAreaFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="param-front" class="field-label">Frente mínimo del lote (m)</label>
+              <input id="param-front" type="number" class="control-input" min="4" max="500" step="0.5" value="20" oninput="onParamChange()">
+            </div>
+            <div class="field-group">
+              <label for="param-covered" class="field-label">Sup. cubierta total proyectada (m²)</label>
+              <input id="param-covered" type="number" class="control-input" min="0" max="100000" step="10" value="350" oninput="onParamChange()">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="param-uf" class="field-label">Unidades Funcionales / Lotes (si es Conjunto Inmobiliario)</label>
+            <input id="param-uf" type="number" class="control-input" min="1" max="500" step="1" value="1" oninput="onParamChange()">
+          </div>
+
+          <div class="toggle-list">
+            <label class="check-label">
+              <input id="param-corner" type="checkbox" onchange="onParamChange()">
+              <span>Lote en esquina (admite 70% de superficie y dimensiones mínimas; reglas especiales de retiro)</span>
+            </label>
+            <label class="check-label">
+              <input id="param-preexisting" type="checkbox" onchange="onParamChange()">
+              <span>Parcela aprobada preexistente menor a mínima (aplica tabla Art. 7° hasta 2.000 m²)</span>
+            </label>
+            <label class="check-label">
+              <input id="param-vacant" type="checkbox" onchange="onParamChange()">
+              <span>Vacío Urbano privado &gt; 2.000 m² en zona urbana (+15% FOS si FOS ≤ 75%, +30% altura máx.)</span>
+            </label>
+            <label class="check-label">
+              <input id="param-rural-ctd" type="checkbox" onchange="onParamChange()">
+              <span>Loteo Productivo/Turístico en zona rural (Art. 4.1.2.b: 80% RAICT + 20% edificable al 50% densidad)</span>
+            </label>
+          </div>
+        </aside>
+
+        <div class="section-block card-wrapper">
+          <!-- Output Metrics -->
+          <div class="metrics-strip">
+            <div class="metric-mini">
+              <span class="figure-label">Factibilidad Parcela</span>
+              <div id="out-lot-status" class="m-val">—</div>
+              <p id="out-lot-detail" class="figure-note">—</p>
+            </div>
+            <div class="metric-mini">
+              <span class="figure-label">F.O.S. Máx. Aplicable</span>
+              <div id="out-fos-pct" class="m-val">—</div>
+              <p id="out-fos-m2" class="figure-note">—</p>
+            </div>
+            <div class="metric-mini">
+              <span class="figure-label">F.O.S. Remanente Libre</span>
+              <div id="out-rem-m2" class="m-val">—</div>
+              <p id="out-rem-detail" class="figure-note">—</p>
+            </div>
+            <div class="metric-mini">
+              <span class="figure-label">Altura Máx. (H) / F.O.T.</span>
+              <div id="out-height" class="m-val">—</div>
+              <p id="out-fot-detail" class="figure-note">—</p>
+            </div>
+          </div>
+
+          <!-- Schematic Diagram -->
+          <div class="svg-stage">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+              <span class="figure-label">Esquema de Ocupación y Retiros en Parcela (Art. 3.1 y 5°)</span>
+              <span id="svg-caption" class="dossier-meta">Proporción calculada en vivo</span>
+            </div>
+            <svg id="parcel-svg" viewBox="0 0 640 260" aria-hidden="true"></svg>
+          </div>
+
+          <!-- Full Zone Spec Sheet -->
+          <div class="figure-card">
+            <span class="figure-label" id="spec-zone-title">Ficha Normativa de la Zona</span>
+            <div id="spec-grid" class="spec-list" style="margin-top: var(--space-sm);"></div>
+            <div id="param-extra-notes" class="callout-note" style="margin-top: var(--space-md);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: CALCULADORA DE ESTACIONAMIENTO -->
+    <section id="panel-estacionamiento" class="section-block hidden-panel" aria-labelledby="h-estacionamiento">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">03 · Artículo 14°</span>
+          <span class="dossier-meta">Movilidad Sostenible, Ley 24.314, Redondeo (14.7) y Regímenes Distritales (14.9)</span>
+        </div>
+        <span class="dossier-meta" id="park-regime-tag">Régimen General</span>
+      </div>
+      <div>
+        <h2 id="h-estacionamiento" class="section-heading">Calculadora Interactiva de Estacionamiento</h2>
+        <p class="section-lead">Calcule plazas para vehículos livianos, módulos para personas con movilidad reducida (PMR), bicicletas, sustitución por movilidad sostenible y pautas de acceso y forestación.</p>
+      </div>
+
+      <div class="preset-row">
+        <button type="button" class="preset-btn" onclick="loadParkPreset('chacras_bar')">Restaurante en Chacras de Coria (+20%)</button>
+        <button type="button" class="preset-btn" onclick="loadParkPreset('ciudad_edificio')">Vivienda colectiva 28 UF en Ciudad</button>
+        <button type="button" class="preset-btn" onclick="loadParkPreset('pet_oficinas')">Edificio de oficinas en ZPET 1</button>
+        <button type="button" class="preset-btn" onclick="loadParkPreset('clinica_salud')">Centro médico / Clínica 12 consultorios</button>
+      </div>
+
+      <div class="workbench">
+        <aside class="aside-box" aria-label="Datos del proyecto">
+          <div class="field-group">
+            <label for="park-district" class="field-label">Localización / Régimen Especial (Art. 14.9)</label>
+            <select id="park-district" class="control-select" onchange="onParkChange()">
+              <option value="GENERAL">Resto del Departamento (Régimen General 14.6)</option>
+              <option value="CHACRAS_PUNTILLA">La Puntilla / Chacras de Coria (Art. 14.9.a: +20% en Esparcimiento/Deporte/Comercio, sin equivalencia 14.4.e)</option>
+              <option value="PET">Zonas PET 1 y PET 2 (Art. 14.9.b: Residencia y Oficinas/Comercio especiales)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="park-use" class="field-label">Uso / Actividad Principal (Art. 14.6)</label>
+            <select id="park-use" class="control-select" onchange="onParkChange()">
+              <option value="RES_IND">Residencia — Vivienda individual / agrupada</option>
+              <option value="RES_COL">Residencia — Vivienda colectiva (3 o más UF)</option>
+              <option value="COM_T1">Comercio Tipo I (30% sup. cubierta)</option>
+              <option value="COM_PET">Paseo Comercial / Oficinas / Servicios (PET1-PET2: 1 c/20 m²)</option>
+              <option value="ESP_BAR">Esparcimiento — Cine, Teatro, Café, Bar, Restaurante (25%)</option>
+              <option value="ESP_PARQUE">Esparcimiento — Circos, Parques, Karting abiertos (20% cub. + 10% desc.)</option>
+              <option value="SALUD_CONS">Asistencia — Centros de salud / Consultorios sin internación</option>
+              <option value="SALUD_CLIN">Asistencia — Clínicas / Sanatorios con internación (≤10 camas)</option>
+              <option value="IND">Industrias (Grado I a VI: 10% sup. industrial)</option>
+              <option value="DEP">Depósitos (Grado I a VI: 5% sup. destinada)</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="park-units" id="park-units-label" class="field-label">Unidades (UF / Consultorios / Hab.)</label>
+              <input id="park-units" type="number" class="control-input" min="1" max="1000" step="1" value="10" oninput="onParkChange()">
+            </div>
+            <div class="field-group">
+              <label for="park-area" class="field-label">Sup. cubierta actividad (m²)</label>
+              <input id="park-area" type="number" class="control-input" min="0" max="50000" step="10" value="300" oninput="onParkChange()">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="park-open-area" class="field-label">Sup. descubierta actividad (m²)</label>
+              <input id="park-open-area" type="number" class="control-input" min="0" max="50000" step="10" value="0" oninput="onParkChange()">
+            </div>
+            <div class="field-group">
+              <label for="park-front" class="field-label">Frente del lote (m) — Cocheras a vía pública</label>
+              <input id="park-front" type="number" class="control-input" min="4" max="500" step="0.5" value="15" oninput="onParkChange()">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="park-angle" class="field-label">Disposición de circulación interna (Art. 14.4)</label>
+            <select id="park-angle" class="control-select" onchange="onParkChange()">
+              <option value="90">Ángulo de 90° — Calle 5,50 m (doble sentido, ingreso/egreso coincidentes)</option>
+              <option value="35">Ángulo de 35° — Calle 4,00 m (un sentido, ingreso/egreso diferenciables)</option>
+              <option value="0">Fila india — Calle 3,00 m (un sentido, ingreso/egreso diferenciables)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="park-sust-range" class="field-label">Conversión a bicicletas / motos (Art. 14.4.e / 14.6)</label>
+            <div class="slider-pair">
+              <input id="park-sust-range" type="range" min="0" max="30" step="5" value="0" oninput="syncSustFromSlider(this.value)">
+              <input id="park-sust-num" type="number" class="control-input" min="0" max="30" step="5" value="0" oninput="syncSustFromNumber(this.value)">
+            </div>
+            <span id="park-sust-hint" class="field-hint">Tope normativo: 20% en Residencial, 30% en Asistencia. Mínimo &gt; 1 unidad modificable.</span>
+          </div>
+
+          <div class="toggle-list">
+            <label class="check-label">
+              <input id="park-covered" type="checkbox" onchange="onParkChange()">
+              <span>Estacionamiento cubierto o semicubierto (computa dentro del F.O.S. — Art. 14.2)</span>
+            </label>
+            <label class="check-label">
+              <input id="park-direct-street" type="checkbox" onchange="onParkChange()">
+              <span>Cocheras con acceso directo desde la vía pública (Art. 14.4.c)</span>
+            </label>
+          </div>
+        </aside>
+
+        <div class="section-block card-wrapper">
+          <div class="metrics-strip">
+            <div class="metric-mini">
+              <span class="figure-label">Vehículos Livianos Exigidos</span>
+              <div id="park-out-cars" class="m-val">—</div>
+              <p id="park-out-cars-note" class="figure-note">—</p>
+            </div>
+            <div class="metric-mini">
+              <span class="figure-label">Movilidad Reducida (PMR)</span>
+              <div id="park-out-pmr" class="m-val">—</div>
+              <p id="park-out-pmr-note" class="figure-note">—</p>
+            </div>
+            <div class="metric-mini">
+              <span class="figure-label">Bicicletas / Rodados</span>
+              <div id="park-out-bikes" class="m-val">—</div>
+              <p id="park-out-bikes-note" class="figure-note">—</p>
+            </div>
+            <div class="metric-mini">
+              <span class="figure-label">Ancho Circulación / Sup. Est.</span>
+              <div id="park-out-lane" class="m-val">—</div>
+              <p id="park-out-area-note" class="figure-note">—</p>
+            </div>
+          </div>
+
+          <div class="figure-card">
+            <span class="figure-label">Desglose del Cálculo y Reglas Aplicables</span>
+            <div id="park-breakdown" style="margin-top: var(--space-sm); display:flex; flex-direction:column; gap: var(--space-sm);"></div>
+          </div>
+
+          <div id="park-alerts" class="callout-warn"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 4: ARTICULADO Y DISTRITOS -->
+    <section id="panel-articulado" class="section-block hidden-panel" aria-labelledby="h-articulado">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">04 · Compendio Normativo</span>
+          <span class="dossier-meta">Artículos 1° a 19°, Instrumentos Económicos y Caracterización de Distritos</span>
+        </div>
+        <span class="dossier-meta" id="art-count-meta">Todos los artículos clave</span>
+      </div>
+      <div>
+        <h2 id="h-articulado" class="section-heading">Visor Navegable de Articulado y Distritos</h2>
+        <p class="section-lead">Explore el articulado estructural de la Ordenanza N° 15.398-2026 y la síntesis territorial de sus zonas y distritos en el Gran Mendoza, oasis irrigado y alta montaña.</p>
+      </div>
+
+      <div class="workbench-wide">
+        <div class="section-block">
+          <div class="aside-box" style="padding: var(--space-md);">
+            <div class="field-row">
+              <div class="field-group">
+                <label for="art-search" class="field-label">Buscar en articulado</label>
+                <input id="art-search" type="text" class="control-input" placeholder="Ej. RAICT, ZUE, Metrotranvía, Plaza Interna, LEED…" oninput="renderArticles()">
+              </div>
+              <div class="field-group">
+                <label for="art-topic" class="field-label">Eje temático</label>
+                <select id="art-topic" class="control-select" onchange="renderArticles()">
+                  <option value="ALL">Todos los capítulos</option>
+                  <option value="DEROGACIONES">Art. 1°–2° · Derogaciones y Línea de Base</option>
+                  <option value="GESTION">Art. 3° · Instrumentos de Gestión y ZUE</option>
+                  <option value="USOS">Art. 4° · Loteos, Industrias y Usos</option>
+                  <option value="NORMAS">Art. 5°–8° · Normas, Lotes Menores y PH</option>
+                  <option value="MOVILIDAD">Art. 14°–19° · Estacionamiento y Sostenibilidad</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div id="articles-list" style="display:flex; flex-direction:column; gap: var(--space-md);"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="figure-card">
+            <span class="figure-label">Esquema Territorial de Luján de Cuyo (Art. 3.2 y Anexo 3)</span>
+            <p class="field-hint" style="margin: var(--space-xs) 0 var(--space-sm) 0;">Clasificación según Ley 8.999 y zonificación del Anexo 3 (Págs. 265–267): áreas urbanas consolidadas, oasis vitivinícola, nodo industrial y corredor cordillerano.</p>
+            <svg viewBox="0 0 540 245" aria-hidden="true" style="width:100%; height:auto;">
+              <rect x="8" y="8" width="524" height="229" rx="6" fill="var(--background)" stroke="var(--outline-variant)"/>
+              <!-- West Mountain / Secano -->
+              <rect x="20" y="24" width="140" height="196" rx="4" fill="var(--surface-container)" stroke="var(--data-context)"/>
+              <text x="32" y="46" font-family="Geist Mono" font-size="10" font-weight="600" fill="var(--secondary)">OESTE / CORDILLERA</text>
+              <text x="32" y="66" font-family="Plus Jakarta Sans" font-size="11" font-weight="600" fill="var(--on-surface)">Potrerillos · Cacheuta</text>
+              <text x="32" y="84" font-family="Plus Jakarta Sans" font-size="10" fill="var(--on-surface-variant)">ZCON · ZRM6 · ZRURNI</text>
+              <text x="32" y="100" font-family="Plus Jakarta Sans" font-size="10" fill="var(--on-surface-variant)">ZREC2 · ZREP (Embalse)</text>
+              <text x="32" y="122" font-family="Geist Mono" font-size="9" fill="var(--tertiary)">Ord. 13.893/21 &amp; 14.893/25</text>
+              <text x="32" y="138" font-family="Plus Jakarta Sans" font-size="10" fill="var(--on-surface-variant)">Autosustentabilidad hídrica</text>
+              <text x="32" y="152" font-family="Plus Jakarta Sans" font-size="10" fill="var(--on-surface-variant)">y energética exigida.</text>
+
+              <!-- Pedemonte & Oasis Norte -->
+              <rect x="172" y="24" width="175" height="94" rx="4" fill="var(--secondary-bg)" stroke="var(--data-1)"/>
+              <text x="184" y="44" font-family="Geist Mono" font-size="10" font-weight="600" fill="var(--secondary)">NORTE / URBANO-SUBURBANO</text>
+              <text x="184" y="62" font-family="Plus Jakarta Sans" font-size="11" font-weight="600" fill="var(--on-surface)">Ciudad · Chacras · Vistalba</text>
+              <text x="184" y="78" font-family="Plus Jakarta Sans" font-size="10" fill="var(--on-surface-variant)">La Puntilla · Mayor Drummond</text>
+              <text x="184" y="96" font-family="Geist Mono" font-size="9" fill="var(--tertiary)">ZUEMET · ZUEVIS · ZPET1/2</text>
+
+              <!-- Industrial & Rio Mendoza -->
+              <rect x="172" y="126" width="175" height="94" rx="4" fill="var(--warning-bg)" stroke="var(--data-2)"/>
+              <text x="184" y="146" font-family="Geist Mono" font-size="10" font-weight="600" fill="var(--tertiary)">CORREDOR RÍO MENDOZA &amp; RN7</text>
+              <text x="184" y="164" font-family="Plus Jakarta Sans" font-size="11" font-weight="600" fill="var(--on-surface)">Perdriel · Industrial · Agrelo</text>
+              <text x="184" y="180" font-family="Plus Jakarta Sans" font-size="10" fill="var(--on-surface-variant)">ZI · ZIP · ZIN (PIP) · ZCA · ZSER</text>
+              <text x="184" y="198" font-family="Geist Mono" font-size="9" fill="var(--secondary)">ZPRIL · ZAGT · ZRVIT</text>
+
+              <!-- Sur / Este Oasis & Carrizal -->
+              <rect x="359" y="24" width="160" height="196" rx="4" fill="var(--positive-bg)" stroke="var(--data-3)"/>
+              <text x="371" y="46" font-family="Geist Mono" font-size="10" font-weight="600" fill="var(--positive)">SUR / OASIS IRRIGADO</text>
+              <text x="371" y="66" font-family="Plus Jakarta Sans" font-size="11" font-weight="600" fill="var(--on-surface)">Ugarteche · El Carrizal</text>
+              <text x="371" y="84" font-family="Plus Jakarta Sans" font-size="10" fill="var(--on-surface-variant)">ZCORI · ZIA · ZR3 · ZRM1/2</text>
+              <text x="371" y="100" font-family="Plus Jakarta Sans" font-size="10" fill="var(--on-surface-variant)">ZREP (Perilago Ley 4751)</text>
+              <text x="371" y="122" font-family="Geist Mono" font-size="9" fill="var(--positive)">Prioridad Ord. 13.893/21</text>
+              <text x="371" y="138" font-family="Plus Jakarta Sans" font-size="10" fill="var(--on-surface-variant)">Preservación agrícola</text>
+              <text x="371" y="152" font-family="Plus Jakarta Sans" font-size="10" fill="var(--on-surface-variant)">y RAICT obligatoria.</text>
+            </svg>
+          </div>
+
+          <div class="figure-card">
+            <span class="figure-label">Distritos y Zonas Clave Relevadas</span>
+            <div id="districts-list" class="district-grid" style="margin-top: var(--space-sm);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Fuente normativa: Ordenanza N° 15.398-2026 — Honorable Concejo Deliberante de Luján de Cuyo, Mendoza (10 de diciembre de 2026) y normas complementarias citadas.</span>
+      <span>Herramienta de consulta técnica · No sustituye el Informe de Uso del Suelo oficial municipal.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // GROUNDED DATA FROM ORDENANZA N° 15.398-2026
+    // =========================================================================
+
+    const CONDITIONING_CODES = [
+      { code: `1`, label: `Uso Permitido`, type: `ok`, desc: `Uso admitido directamente en la zona según las normas urbanísticas aplicables del Artículo 5°.` },
+      { code: `3`, label: `Uso No Permitido`, type: `no`, desc: `Uso expresamente excluido o incompatible con el carácter dominante de la zona.` },
+      { code: `21`, label: `Condicionamiento específico (Anexo 2 · Cód. 21)`, type: `cond`, desc: `Aplicado en Zona Comercial de Ciudad para juegos infantiles, salas de billar/juegos de mesa, cabarets/clubes nocturnos cerrados e insonorizados y oficinas públicas/privadas según escala y normativa edilicia vigente.` },
+      { code: `26`, label: `Condicionamiento específico (Anexo 2 · Cód. 26)`, type: `cond`, desc: `Condicionamiento técnico-territorial en áreas rurales/vitivinícolas y de secano (ej. loteos industriales en ZCORI, escuelas técnicas en ZRVIT, museos especiales/turismo aventura/polígonos en ZCORNI). Sujeto a evaluación de factibilidad e impacto.` },
+      { code: `210`, label: `Condicionamiento Loteos / PH y Densidad (Art. 8.1 y 8.2)`, type: `cond`, desc: `Condicionado a optar por Art. 8.1 (vivienda colectiva manteniendo densidad de zona) o Art. 8.2 (5% de superficie a parcelar para vivienda colectiva). Si opta por Art. 8.2, el resto de parcelas no puede aplicar Uso B (hasta 2 viviendas) ni Uso E.` },
+      { code: `211`, label: `Condicionamiento por Localización / Entorno (Anexo 2 · Cód. 211)`, type: `cond`, desc: `Aplicado a usos de esparcimiento nocturno o de impacto en zonas específicas (ej. discotecas en ZRM3 Ciudad / ZREC1 Vistalba, oficinas privadas en ZR5/ZRM5 Vistalba). Requiere verificación acústica, acceso y compatibilidad barrial.` },
+      { code: `214`, label: `Condicionamiento de Mitigación Urbana (Anexo 2 · Cód. 214)`, type: `cond`, desc: `Aplicado a gastronomía, cines, espectáculos, salones de eventos y culto en zonas comerciales, mixtas y residenciales (Ciudad y Vistalba). Requiere control de molestias, estacionamiento y adecuación al entorno.` },
+      { code: `216`, label: `Condicionamiento de Escala / Seguridad (Anexo 2 · Cód. 216)`, type: `cond`, desc: `Aplicado a restaurantes, salones o servicios en zonas industriales, de servicios o reserva vitivinícola (ZI, ZSER, ZRVIT). Sujeto a distancias de seguridad, accesos viales y control de compatibilidad.` },
+      { code: `217`, label: `Condicionamiento de Salones de Eventos (Anexo 2 · Cód. 217)`, type: `cond`, desc: `Aplicado a salones de eventos y fiestas en Vistalba (ZCM3, ZRA1, ZRA2, ZR2, ZR3, ZR5, ZRM5). Sujeto a control acústico, horarios, retiros y capacidad de estacionamiento.` },
+      { code: `218`, label: `Condicionamiento de Tránsito y Accesibilidad (Anexo 2 · Cód. 218)`, type: `cond`, desc: `Aplicado en Ciudad (ZI, ZRM3) a actividades de esparcimiento, oficinas y servicios que generan flujo vehicular o de público; requiere resolución de accesos y estacionamiento interno.` },
+      { code: `219`, label: `Condicionamiento de Evaluación Técnica Particularizada (Anexo 2 · Cód. 219)`, type: `cond`, desc: `Requiere informe técnico de compatibilidad urbanística y ambiental ante el área de Ordenamiento Territorial (presente en zonas de conservación, mixtas, residenciales y productivas para actividades no predominantes).` },
+      { code: `222`, label: `Condicionamiento de Impacto / Parcelamiento Productivo-Recreativo (Cód. 222)`, type: `cond`, desc: `Aplicado a eventos al aire libre (sunset, shows), clínicas en ZPET2/ZRA4, loteos productivos/turísticos (Art. 4.1.2.b con 80% RAICT) y conjuntos habitacionales en ZCORI/ZCORNI. Exige mitigación ambiental e infraestructura autónoma.` },
+      { code: `224`, label: `Compatibilidad Estratégica y Normativa ANAC (Anexo 2 · Cód. 224)`, type: `cond`, desc: `Uso sujeto a compatibilidad con proyectos estratégicos municipales y/o provinciales. Debe cumplir con normativa de la Autoridad Nacional de Aviación Civil (ANAC).` },
+      { code: `225`, label: `Análisis por Comisión de Interpretación — Producción Primaria (Cód. 225)`, type: `cond`, desc: `Uso condicionado a que, en caso de existir limitaciones en la producción primaria, el proyecto será analizado por la Comisión de Interpretación de Código.` },
+      { code: `226`, label: `Autorización Provincial de Salud (Anexo 2 · Cód. 226)`, type: `cond`, desc: `Uso condicionado a estar debidamente autorizado por la autoridad provincial competente en materia de salud.` },
+      { code: `227`, label: `Entorno Abierto Sin Molestias / Sin Sonido Amplificado (Cód. 227)`, type: `cond`, desc: `En caso de desarrollar la actividad en entorno abierto, se debe garantizar que no generará molestias de ningún tipo a los vecinos. Se prohíbe expresamente el uso de sonido amplificado en el exterior.` },
+      { code: `228`, label: `Bajo Impacto en el Entorno (Anexo 2 · Cód. 228)`, type: `cond`, desc: `Uso condicionado a que la actividad produzca un bajo impacto en el entorno inmediato.` }
+    ];
+
+    const USOS_ROWS = [
+      // CIUDAD 3/5
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `A · Cine, teatro`, z: `ZC`, codes: [`214`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `A · Cine, teatro`, z: `ZCM1`, codes: [`214`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `A · Cine, teatro`, z: `ZCON`, codes: [`3`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `A · Cine, teatro`, z: `ZI`, codes: [`218`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `A · Cine, teatro`, z: `ZPRIL`, codes: [`219`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `A · Cine, teatro`, z: `ZR1`, codes: [`214`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `A · Cine, teatro`, z: `ZRM1`, codes: [`214`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `A · Cine, teatro`, z: `ZRM2`, codes: [`214`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `A · Cine, teatro`, z: `ZRM3`, codes: [`218`] },
+
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `B · Café, bar, confitería, salón de té`, z: `ZC`, codes: [`214`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `B · Café, bar, confitería, salón de té`, z: `ZCM1`, codes: [`214`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `B · Café, bar, confitería, salón de té`, z: `ZCON`, codes: [`219`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `B · Café, bar, confitería, salón de té`, z: `ZR1`, codes: [`214`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `B · Café, bar, confitería, salón de té`, z: `ZRM1`, codes: [`219`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `B · Café, bar, confitería, salón de té`, z: `ZRM3`, codes: [`218`, `219`] },
+
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `C · Restaurante, cervecería, pizzería, parrilla`, z: `ZC`, codes: [`214`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `C · Restaurante, cervecería, pizzería, parrilla`, z: `ZI`, codes: [`216`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `C · Restaurante, cervecería, pizzería, parrilla`, z: `ZPRIL`, codes: [`219`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `C · Restaurante, cervecería, pizzería, parrilla`, z: `ZR1`, codes: [`214`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `C · Restaurante, cervecería, pizzería, parrilla`, z: `ZRM2`, codes: [`219`] },
+
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `D · Patio de comidas, patio cervecero, autocine`, z: `ZC`, codes: [`219`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `D · Patio de comidas, patio cervecero, autocine`, z: `ZPRIL`, codes: [`219`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `D · Patio de comidas, patio cervecero, autocine`, z: `ZR1`, codes: [`3`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `E · Sunset o similares (entornos abiertos)`, z: `ZC`, codes: [`3`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `E · Sunset o similares (entornos abiertos)`, z: `ZPRIL`, codes: [`219`, `222`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `E · Sunset o similares (entornos abiertos)`, z: `ZRM1`, codes: [`219`, `222`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `G · Show en vivo`, z: `ZC`, codes: [`214`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `G · Show en vivo`, z: `ZPRIL`, codes: [`219`, `222`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `H · Salón de eventos, salón de fiestas`, z: `ZC`, codes: [`3`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `H · Salón de eventos, salón de fiestas`, z: `ZI`, codes: [`214`, `216`, `218`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `H · Salón de eventos, salón de fiestas`, z: `ZRM3`, codes: [`214`, `218`, `219`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `I · Discoteca, boliche, club nocturno`, z: `ZRM1`, codes: [`214`, `219`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `I · Discoteca, boliche, club nocturno`, z: `ZRM3`, codes: [`211`, `214`, `219`, `222`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `J · Sala de billar, pool, juegos de mesa`, z: `ZC`, codes: [`21`] },
+      { d: `Ciudad`, cat: `Esparcimiento`, uso: `M · Cabarets, club nocturno cerrado e insonorizado`, z: `ZC`, codes: [`21`] },
+
+      { d: `Ciudad`, cat: `Culto`, uso: `A · Templos, iglesias, parroquias, capillas`, z: `ZC`, codes: [`1`] },
+      { d: `Ciudad`, cat: `Culto`, uso: `A · Templos, iglesias, parroquias, capillas`, z: `ZI`, codes: [`3`] },
+      { d: `Ciudad`, cat: `Culto`, uso: `A · Templos, iglesias, parroquias, capillas`, z: `ZR1`, codes: [`1`] },
+      { d: `Ciudad`, cat: `Culto`, uso: `A · Templos, iglesias, parroquias, capillas`, z: `ZRM3`, codes: [`214`, `218`] },
+
+      { d: `Ciudad`, cat: `Oficinas Públicas`, uso: `A · Oficinas nacionales, provinciales, municipales`, z: `ZC`, codes: [`21`] },
+      { d: `Ciudad`, cat: `Oficinas Públicas`, uso: `A · Oficinas nacionales, provinciales, municipales`, z: `ZCM1`, codes: [`1`] },
+      { d: `Ciudad`, cat: `Oficinas Públicas`, uso: `A · Oficinas nacionales, provinciales, municipales`, z: `ZI`, codes: [`3`] },
+      { d: `Ciudad`, cat: `Oficinas Públicas`, uso: `A · Oficinas nacionales, provinciales, municipales`, z: `ZRM1`, codes: [`1`] },
+      { d: `Ciudad`, cat: `Oficinas Privadas`, uso: `A · Bancos, cajas de ahorro, financieras`, z: `ZC`, codes: [`1`] },
+      { d: `Ciudad`, cat: `Oficinas Privadas`, uso: `B · Oficinas privadas, estudios profesionales`, z: `ZC`, codes: [`21`] },
+      { d: `Ciudad`, cat: `Oficinas Privadas`, uso: `B · Oficinas privadas, estudios profesionales`, z: `ZR1`, codes: [`1`] },
+      { d: `Ciudad`, cat: `Oficinas Privadas`, uso: `B · Oficinas privadas, estudios profesionales`, z: `ZRM3`, codes: [`218`] },
+
+      // LA PUNTILLA 1/5
+      { d: `La Puntilla`, cat: `Residencial`, uso: `A · Vivienda individual o alquiler temporario`, z: `ZCM2`, codes: [`1`] },
+      { d: `La Puntilla`, cat: `Residencial`, uso: `A · Vivienda individual o alquiler temporario`, z: `ZPET1`, codes: [`1`] },
+      { d: `La Puntilla`, cat: `Residencial`, uso: `A · Vivienda individual o alquiler temporario`, z: `ZR2`, codes: [`1`] },
+      { d: `La Puntilla`, cat: `Residencial`, uso: `A · Vivienda individual o alquiler temporario`, z: `ZRM5`, codes: [`1`] },
+      { d: `La Puntilla`, cat: `Residencial`, uso: `B · Conjunto de hasta 2 viviendas (sin división)`, z: `ZCM2`, codes: [`1`] },
+      { d: `La Puntilla`, cat: `Residencial`, uso: `B · Conjunto de hasta 2 viviendas (sin división)`, z: `ZPET1`, codes: [`210`] },
+      { d: `La Puntilla`, cat: `Residencial`, uso: `B · Conjunto de hasta 2 viviendas (sin división)`, z: `ZR2`, codes: [`210`] },
+      { d: `La Puntilla`, cat: `Residencial`, uso: `B · Conjunto de hasta 2 viviendas (sin división)`, z: `ZRM5`, codes: [`219`] },
+      { d: `La Puntilla`, cat: `Residencial`, uso: `C · Vivienda colectiva (3 o más unidades)`, z: `ZCM2`, codes: [`1`] },
+      { d: `La Puntilla`, cat: `Residencial`, uso: `C · Vivienda colectiva (3 o más unidades)`, z: `ZPET1`, codes: [`1`] },
+      { d: `La Puntilla`, cat: `Residencial`, uso: `C · Vivienda colectiva (3 o más unidades)`, z: `ZR2`, codes: [`3`] },
+      { d: `La Puntilla`, cat: `Residencial`, uso: `C · Vivienda colectiva (3 o más unidades)`, z: `ZRM5`, codes: [`3`] },
+      { d: `La Puntilla`, cat: `Residencial`, uso: `D · Vivienda colectiva en conjunto habitacional (Art. 8.1)`, z: `ZPET1`, codes: [`210`] },
+      { d: `La Puntilla`, cat: `Residencial`, uso: `D · Vivienda colectiva en conjunto habitacional (Art. 8.1)`, z: `ZR2`, codes: [`210`] },
+      { d: `La Puntilla`, cat: `Residencial`, uso: `F · Hotel, hotel boutique, lodge, hostería`, z: `ZCM2`, codes: [`1`] },
+      { d: `La Puntilla`, cat: `Residencial`, uso: `F · Hotel, hotel boutique, lodge, hostería`, z: `ZREC1`, codes: [`1`] },
+      { d: `La Puntilla`, cat: `Loteos`, uso: `A · Loteo residencial público`, z: `ZCM2`, codes: [`1`] },
+      { d: `La Puntilla`, cat: `Loteos`, uso: `B · Loteo residencial privado / Country / Club de Campo`, z: `ZPET1`, codes: [`1`] },
+      { d: `La Puntilla`, cat: `Loteos`, uso: `B · Loteo residencial privado / Country / Club de Campo`, z: `ZRM1`, codes: [`3`] },
+      { d: `La Puntilla`, cat: `Loteos`, uso: `C · Loteo productivo primario, náutico, turístico`, z: `ZREC1`, codes: [`1`] },
+      { d: `La Puntilla`, cat: `Loteos`, uso: `C · Loteo productivo primario, náutico, turístico`, z: `ZRM2`, codes: [`222`] },
+      { d: `La Puntilla`, cat: `Loteos`, uso: `D · Loteo industrial, parque empresarial`, z: `ZPET1`, codes: [`1`] },
+      { d: `La Puntilla`, cat: `Enseñanza`, uso: `A · Jardín de infantes y guarderías`, z: `ZRM5`, codes: [`219`, `222`] },
+      { d: `La Puntilla`, cat: `Enseñanza`, uso: `C · Escuelas secundarias y universidades`, z: `ZPET1`, codes: [`1`] },
+
+      // PERDRIEL 1/5
+      { d: `Perdriel`, cat: `Residencial`, uso: `A · Vivienda individual o alquiler temporario`, z: `ZAGT`, codes: [`1`] },
+      { d: `Perdriel`, cat: `Residencial`, uso: `A · Vivienda individual o alquiler temporario`, z: `ZCORI`, codes: [`1`] },
+      { d: `Perdriel`, cat: `Residencial`, uso: `A · Vivienda individual o alquiler temporario`, z: `ZRVIT`, codes: [`219`] },
+      { d: `Perdriel`, cat: `Residencial`, uso: `A · Vivienda individual o alquiler temporario`, z: `ZSER`, codes: [`216`] },
+      { d: `Perdriel`, cat: `Residencial`, uso: `D · Vivienda colectiva en conjunto habitacional (Art. 8.1)`, z: `ZCORI`, codes: [`222`] },
+      { d: `Perdriel`, cat: `Residencial`, uso: `D · Vivienda colectiva en conjunto habitacional (Art. 8.1)`, z: `ZRVIT`, codes: [`1`] },
+      { d: `Perdriel`, cat: `Residencial`, uso: `F · Hotel, hotel boutique, lodge, glamping`, z: `ZAGT`, codes: [`1`] },
+      { d: `Perdriel`, cat: `Residencial`, uso: `F · Hotel, hotel boutique, lodge, glamping`, z: `ZRVIT`, codes: [`219`] },
+      { d: `Perdriel`, cat: `Residencial`, uso: `G · Apart hotel`, z: `ZCORI`, codes: [`222`, `224`] },
+      { d: `Perdriel`, cat: `Residencial`, uso: `H · Cabañas`, z: `ZSER`, codes: [`222`, `224`] },
+      { d: `Perdriel`, cat: `Loteos`, uso: `A · Loteo residencial público`, z: `ZAGT`, codes: [`1`] },
+      { d: `Perdriel`, cat: `Loteos`, uso: `A · Loteo residencial público`, z: `ZPRIL`, codes: [`222`] },
+      { d: `Perdriel`, cat: `Loteos`, uso: `C · Loteo productivo primario, náutico, turístico`, z: `ZAGT`, codes: [`1`] },
+      { d: `Perdriel`, cat: `Loteos`, uso: `C · Loteo productivo primario, náutico, turístico`, z: `ZRVIT`, codes: [`222`] },
+      { d: `Perdriel`, cat: `Loteos`, uso: `D · Loteo industrial y de servicio`, z: `ZCA`, codes: [`1`] },
+      { d: `Perdriel`, cat: `Loteos`, uso: `D · Loteo industrial y de servicio`, z: `ZIA`, codes: [`1`] },
+      { d: `Perdriel`, cat: `Loteos`, uso: `D · Loteo industrial y de servicio`, z: `ZCORI`, codes: [`26`] },
+      { d: `Perdriel`, cat: `Enseñanza`, uso: `D · Escuelas técnicas con talleres / seguridad`, z: `ZRVIT`, codes: [`26`] },
+
+      // UGARTECHE 1/5
+      { d: `Ugarteche`, cat: `Residencial`, uso: `A · Vivienda individual o alquiler temporario`, z: `ZCORI`, codes: [`1`] },
+      { d: `Ugarteche`, cat: `Residencial`, uso: `A · Vivienda individual o alquiler temporario`, z: `ZIA`, codes: [`219`] },
+      { d: `Ugarteche`, cat: `Residencial`, uso: `A · Vivienda individual o alquiler temporario`, z: `ZR3`, codes: [`1`] },
+      { d: `Ugarteche`, cat: `Residencial`, uso: `G · Apart hotel`, z: `ZCORI`, codes: [`222`, `224`] },
+      { d: `Ugarteche`, cat: `Residencial`, uso: `H · Cabañas`, z: `ZR3`, codes: [`222`, `224`] },
+      { d: `Ugarteche`, cat: `Loteos`, uso: `C · Loteo productivo primario, náutico, turístico`, z: `ZCORI`, codes: [`222`] },
+      { d: `Ugarteche`, cat: `Loteos`, uso: `D · Loteo industrial y de servicio`, z: `ZIA`, codes: [`1`] },
+      { d: `Ugarteche`, cat: `Loteos`, uso: `D · Loteo industrial y de servicio`, z: `ZCORI`, codes: [`26`] },
+
+      // VERTIENTE DEL PEDEMONTE 2/5
+      { d: `Vertiente del Pedemonte`, cat: `Asistencia y Sanidad`, uso: `A · Centros de salud sin internación`, z: `ZCORNI`, codes: [`1`] },
+      { d: `Vertiente del Pedemonte`, cat: `Asistencia y Sanidad`, uso: `A · Centros de salud sin internación`, z: `ZPET2`, codes: [`1`] },
+      { d: `Vertiente del Pedemonte`, cat: `Asistencia y Sanidad`, uso: `D · Clínicas y sanatorios (hasta 10 camas)`, z: `ZPET2`, codes: [`222`] },
+      { d: `Vertiente del Pedemonte`, cat: `Asistencia y Sanidad`, uso: `D · Clínicas y sanatorios (hasta 10 camas)`, z: `ZRA4`, codes: [`222`] },
+      { d: `Vertiente del Pedemonte`, cat: `Asistencia y Sanidad`, uso: `H · Veterinarias con internación / guardería`, z: `ZPET2`, codes: [`219`] },
+      { d: `Vertiente del Pedemonte`, cat: `Asistencia y Sanidad`, uso: `I · Salas de velatorios / Cementerios`, z: `ZRA4`, codes: [`3`] },
+      { d: `Vertiente del Pedemonte`, cat: `Cultura`, uso: `B · Museos especiales, auditorios, atelieres`, z: `ZCORNI`, codes: [`26`] },
+      { d: `Vertiente del Pedemonte`, cat: `Cultura`, uso: `B · Museos especiales, auditorios, atelieres`, z: `ZPET2`, codes: [`1`] },
+      { d: `Vertiente del Pedemonte`, cat: `Deporte`, uso: `D · Canchas de paddle`, z: `ZREC1`, codes: [`219`, `222`] },
+      { d: `Vertiente del Pedemonte`, cat: `Deporte`, uso: `F · Canchas de golf`, z: `ZREC1`, codes: [`1`] },
+      { d: `Vertiente del Pedemonte`, cat: `Deporte`, uso: `G · Clubes de regata, deporte y turismo aventura`, z: `ZCORNI`, codes: [`26`] },
+      { d: `Vertiente del Pedemonte`, cat: `Deporte`, uso: `I · Polígono de tiro, picadero y similares`, z: `ZCORNI`, codes: [`26`, `219`] },
+
+      // VISTALBA 3/5
+      { d: `Vistalba`, cat: `Esparcimiento`, uso: `A · Cine, teatro`, z: `ZCM3`, codes: [`227`] },
+      { d: `Vistalba`, cat: `Esparcimiento`, uso: `A · Cine, teatro`, z: `ZRVIT`, codes: [`219`] },
+      { d: `Vistalba`, cat: `Esparcimiento`, uso: `B · Café, bar, confitería, salón de té`, z: `ZCM3`, codes: [`227`] },
+      { d: `Vistalba`, cat: `Esparcimiento`, uso: `B · Café, bar, confitería, salón de té`, z: `ZRA1`, codes: [`214`] },
+      { d: `Vistalba`, cat: `Esparcimiento`, uso: `B · Café, bar, confitería, salón de té`, z: `ZR5`, codes: [`214`, `219`] },
+      { d: `Vistalba`, cat: `Esparcimiento`, uso: `C · Restaurante, cervecería, pizzería, parrilla`, z: `ZCM3`, codes: [`227`] },
+      { d: `Vistalba`, cat: `Esparcimiento`, uso: `C · Restaurante, cervecería, pizzería, parrilla`, z: `ZR2`, codes: [`3`] },
+      { d: `Vistalba`, cat: `Esparcimiento`, uso: `C · Restaurante, cervecería, pizzería, parrilla`, z: `ZRM5`, codes: [`214`] },
+      { d: `Vistalba`, cat: `Esparcimiento`, uso: `E · Sunset o similares (entornos abiertos)`, z: `ZCM2`, codes: [`219`, `222`] },
+      { d: `Vistalba`, cat: `Esparcimiento`, uso: `E · Sunset o similares (entornos abiertos)`, z: `ZRVIT`, codes: [`219`, `222`] },
+      { d: `Vistalba`, cat: `Esparcimiento`, uso: `H · Salón de eventos, salón de fiestas`, z: `ZCM3`, codes: [`217`] },
+      { d: `Vistalba`, cat: `Esparcimiento`, uso: `H · Salón de eventos, salón de fiestas`, z: `ZRVIT`, codes: [`214`, `219`] },
+      { d: `Vistalba`, cat: `Esparcimiento`, uso: `I · Discoteca, boliche, club nocturno`, z: `ZREC1`, codes: [`211`, `214`] },
+      { d: `Vistalba`, cat: `Culto`, uso: `A · Templos, iglesias, parroquias, capillas`, z: `ZCM3`, codes: [`1`] },
+      { d: `Vistalba`, cat: `Culto`, uso: `A · Templos, iglesias, parroquias, capillas`, z: `ZRVIT`, codes: [`216`] },
+      { d: `Vistalba`, cat: `Oficinas Privadas`, uso: `B · Oficinas privadas, estudios profesionales`, z: `ZCM2`, codes: [`1`] },
+      { d: `Vistalba`, cat: `Oficinas Privadas`, uso: `B · Oficinas privadas, estudios profesionales`, z: `ZRVIT`, codes: [`216`] },
+      { d: `Vistalba`, cat: `Oficinas Privadas`, uso: `B · Oficinas privadas, estudios profesionales`, z: `ZRM5`, codes: [`211`] }
+    ];
+
+    const ZONES_SPECS = [
+      {
+        code: `ZAGT`, name: `Zona Agroturística`,
+        minArea: 750, minFront: 13.5, fos: 50, fot: null, naturalidad: null,
+        rf: 3, rl: 0, rp: 1.5, hMax: 8, cornerRule: `Retiro 3 m en ambos frentes (+ ochava). Si sup. ≤ 749 m², opción 3 m en un frente.`,
+        veredas: `Lajas de hormigón y/o canto rodado fino 0,50 × 0,50 m. Ancho mín. 1,50 m + parquizado y arbolado.`,
+        cierres: `Tratamiento integral en todas las fachadas y muros medianeros visibles (revocados y pintados).`,
+        notes: `Admisión de lotes irregulares si inscriben rectángulo equivalente. Esquina: 70% de superficie y lado mínimo.`
+      },
+      {
+        code: `ZCM4`, name: `Zona Comercial Mixta 4`,
+        minArea: 300, minFront: 10, fos: 75, fot: null, naturalidad: null,
+        rf: 0, rl: 0, rp: 0, hMax: 8, cornerRule: `Retiros frontales, laterales y posteriores no establecidos en nivel básico.`,
+        veredas: `Conforme normativa urbana comercial del sector.`,
+        cierres: `Recomendación edilicia: mantener armonía con el entorno edilicio de valor patrimonial.`,
+        notes: `En terrenos con pendiente pronunciada, H (8 m) se mide desde la cota más baja del terreno natural en cada sector.`
+      },
+      {
+        code: `ZCON`, name: `Zona Conservación`,
+        minArea: 5000, minFront: 30, fos: null, fot: null, naturalidad: null,
+        rf: 3, rl: 0, rp: 0, hMax: 7, cornerRule: `Retiro frontal 3 m desde línea municipal o callejón comunero; aleros máx. 30% del retiro.`,
+        veredas: `No establecidas (carácter natural / montaña).`,
+        cierres: `Máximo 2 m de altura con cercos vivos perennes sobre alambre tejido y postes de madera dura o rejas transparentes.`,
+        notes: `Incluye Parques Provinciales Cordón del Plata (Ley 8.308), Tupungato y Puente del Inca. Techos considerados 5ta fachada.`
+      },
+      {
+        code: `ZCA`, name: `Zona Control Ambiental`,
+        minArea: 1500, minFront: 25, fos: 30, fot: null, naturalidad: null,
+        rf: 15, rl: 0, rp: 0, hMax: 13, cornerRule: `Retiro frontal 15 m obligatorio para estacionamiento y maniobra interna. Prohibido usar vía pública.`,
+        veredas: `Parquización del retiro frontal; aleros máx. 30% del ancho del retiro.`,
+        cierres: `Retiro de seguridad del Río Mendoza: franja de 50 m desde barranca con prohibición total de actividades.`,
+        notes: `Sector Perdriel (Cipolletti – Hijuela Quinteros – Matar – Thames).`
+      },
+      {
+        code: `ZEYD`, name: `Zona Educación y Desarrollo`,
+        minArea: 0, minFront: 0, fos: 10, fot: null, naturalidad: null,
+        rf: 5, rl: 0, rp: 0, hMax: 10, cornerRule: `Retiro frontal 5 m destinado a jardín; aleros hasta 30% del retiro.`,
+        veredas: `Veredas accesibles según sector.`,
+        cierres: `Tratamiento integral de terminación en todas las fachadas con calidad constructiva y estética.`,
+        notes: `Dedicada a actividades educativas, investigación, transferencia y desarrollo tecnológico.`
+      },
+      {
+        code: `ZI`, name: `Zona Industrial`,
+        minArea: 1500, minFront: 25, fos: 60, fot: null, naturalidad: null,
+        rf: 5, rl: 0, rp: 0, hMax: 13, cornerRule: `Esquina: admite 70% de superficie y lado mínimo.`,
+        veredas: `Lajas/canto rodado 0,50 × 0,50 m, ancho mín. 1,50 m + arbolado.`,
+        cierres: `Barrera de arbolado en al menos 50% del perímetro colindante con zonas residenciales. Techos y tanques tratados.`,
+        notes: `Industrias nocivas se radican en el PIP (Ley 4.227). El resto en PIM y zonas industriales habilitadas.`
+      },
+      {
+        code: `ZIA`, name: `Zona Industrial Agrícola`,
+        minArea: 1500, minFront: 25, fos: 70, fot: null, naturalidad: null,
+        rf: 5, rl: 0, rp: 0, hMax: 13, cornerRule: `Sobre Ruta Prov./Nac.: 15 m galpones y 5 m complementarias (primeros 5 m parquizados). Resto calles: 5 m.`,
+        veredas: `Espacio frontal parquizado.`,
+        cierres: `En esquina: 15 m galpones / 5 m complementarias en un frente, 5 m en el restante + ochava.`,
+        notes: `Para galpones de uso industrial/depósito no se establece altura máxima. Emergentes máx. 6 m² y +3 m retirados 3 m.`
+      },
+      {
+        code: `ZPET1`, name: `Parque Empresarial y Tecnológico 1`,
+        minArea: 1500, minFront: 25, fos: 50, fot: 150, naturalidad: null,
+        rf: 5, rl: 0, rp: 0, hMax: 15, cornerRule: `Aplica cesión de espacios de equipamiento (Art. 26 Ley 4.341) y red vial/CABs Ord. 13.893/21.`,
+        veredas: `Red vial, ciclovías y veredas accesibles según plan vial municipal.`,
+        cierres: `Tratamiento integral de terminación en las 4 fachadas y medianeras visibles.`,
+        notes: `FOT base 150%. Ampliable hasta 180% abonando retribución económica del 20% sobre el exceso de m² (valor Colegio de Arquitectos).`
+      },
+      {
+        code: `ZPET2`, name: `Parque Empresarial y Tecnológico 2`,
+        minArea: 2000, minFront: 25, fos: 30, fot: 150, naturalidad: 20,
+        rf: 6, rl: 0, rp: 0, hMax: 15, cornerRule: `Frentistas a RP 82: retiro frontal mínimo 10 m (resto de calles 6 m).`,
+        veredas: `Predios ≥ 2 ha deben prever calle pública de 20 m hacia Ruta Panamericana o Corredor del Oeste.`,
+        cierres: `Tratamiento integral de fachadas y adaptación a red vial/CABs de Ord. 13.893/21.`,
+        notes: `Naturalidad mínima obligatoria 20%. Estacionamientos requieren cubiertas naturales o artificiales contra islas de calor.`
+      },
+      {
+        code: `ZPRIL`, name: `Zona Parque Ribera Luján`,
+        minArea: 500, minFront: 13.5, fos: 50, fot: null, naturalidad: null,
+        rf: 3, rl: 0, rp: 1.5, hMax: 9, cornerRule: `Esquina: admite 70% de superficie y lado mínimo.`,
+        veredas: `Lajas de hormigón/canto rodado 0,50 × 0,50 m, mín. 1,50 m + parquización y arbolado.`,
+        cierres: `Orientada a actividades recreativas, culturales, turísticas, residenciales y comercio minorista.`,
+        notes: `Prevalece por Tabla 1 frente a zonas colindantes (ZAGT, ZC, ZCM, ZR, ZRM).`
+      },
+      {
+        code: `ZRA1`, name: `Zona Reserva Ambiental 1`,
+        minArea: 750, minFront: 13.5, fos: 50, fot: null, naturalidad: null,
+        rf: 3, rl: 0, rp: 0, hMax: 8, cornerRule: `Esquina: 70% de dimensiones mínimas.`,
+        veredas: `Retiro frontal destinado a jardín; aleros máx. 30% del retiro.`,
+        cierres: `Tratamiento integral revocado y pintado en todas las fachadas y medianeras visibles.`,
+        notes: `Zona de baja a media densidad con resguardo paisajístico.`
+      },
+      {
+        code: `ZRA2`, name: `Zona Reserva Ambiental 2`,
+        minArea: 500, minFront: 12, fos: 50, fot: null, naturalidad: null,
+        rf: 3, rl: 0, rp: 0, hMax: 8, cornerRule: `Esquina: 70% de dimensiones mínimas.`,
+        veredas: `Acorde a sector urbano-ambiental.`,
+        cierres: `Tratamiento integral en todas las fachadas y medianeras visibles.`,
+        notes: `Sector Chacras / Vistalba con resguardo ambiental.`
+      },
+      {
+        code: `ZRVIT`, name: `Zona Reserva Vitivinícola`,
+        minArea: 5000, minFront: 0, fos: 35, fot: null, naturalidad: 50,
+        rf: 15, rl: 40, rp: 0, hMax: 7, cornerRule: `Retiro bilateral 40 m en propiedades > 2 ha (sin edificaciones ni básculas/efluentes en retiros).`,
+        veredas: `Retiros conservados como espacios verdes o cultivados (solo pérgolas, churrasqueras, piletas).`,
+        cierres: `Altura máx. turística/hoteles: 7 m (<5.000 m²) o 9 m (5.000 m²–2 ha) + emergentes 2 m / 6 m².`,
+        notes: `Naturalidad mínima 50%. En Sector 1 entre Sáenz Peña y Río Mendoza (área seguridad DILC) se prohíben asentamientos residenciales.`
+      },
+      {
+        code: `ZR2`, name: `Zona Residencial 2`,
+        minArea: 500, minFront: 12, fos: 60, fot: null, naturalidad: null,
+        rf: 3, rl: 0, rp: 0, hMax: 8, cornerRule: `Esquina: 70% de dimensiones mínimas.`,
+        veredas: `Lajas / canto rodado según normativa barrial con arbolado.`,
+        cierres: `Tratamiento integral de terminación en todas las fachadas y medianeras visibles.`,
+        notes: `Uso predominante de vivienda uni/plurifamiliar con comercios minoristas compatibles.`
+      },
+      {
+        code: `ZR3`, name: `Zona Residencial 3`,
+        minArea: 300, minFront: 10, fos: 75, fot: null, naturalidad: null,
+        rf: 3, rl: 0, rp: 0, hMax: 10, cornerRule: `Esquina: sin retiro obligatorio en basamento; al superar 10 m de altura, retirar 3 m en ambos frentes y ochava.`,
+        veredas: `Vereda continua y arbolado urbano.`,
+        cierres: `Retiro lateral y posterior no obligatorios.`,
+        notes: `Presente en áreas urbanas consolidadas de Ciudad, Vistalba y Ugarteche.`
+      },
+      {
+        code: `ZRM1`, name: `Zona Residencial Mixta 1`,
+        minArea: 200, minFront: 10, fos: 75, fot: null, naturalidad: null,
+        rf: 0, rl: 0, rp: 0, hMax: 10, cornerRule: `Esquina: 70% de dimensiones mínimas.`,
+        veredas: `Continuidad peatonal y accesibilidad universal.`,
+        cierres: `Tratamiento integral de fachadas.`,
+        notes: `Permite Propiedad Horizontal con densidad de 1 UF cada 500 m² cuando no pueda realizarse el fraccionamiento.`
+      }
+    ];
+
+    const PREEXISTING_TABLE = [
+      { max: 299, label: `Hasta 299 m²`, fos: 75, rf: 0, rl: 0, rp: 0 },
+      { max: 499, label: `300 a 499 m²`, fos: 60, rf: 2, rl: 0, rp: 0 },
+      { max: 749, label: `500 a 749 m²`, fos: 45, rf: 3, rl: 0, rp: 0 },
+      { max: 999, label: `750 a 999 m²`, fos: 35, rf: 3, rl: 2, rp: 2 },
+      { max: 2000, label: `1.000 a 2.000 m²`, fos: 35, rf: 3, rl: 3, rp: 3 }
+    ];
+
+    const ARTICLES_DATA = [
+      {
+        id: `art-1-2`, topic: `DEROGACIONES`, badge: `Artículos 1° y 2°`,
+        title: `Derogaciones y Línea de Base del COS 2026`,
+        summary: `Deroga la Ordenanza N° 14.517-23, las Ordenanzas 1969/2001 y 2064/2001, el Art. 12° de la Ord. 7632/2007 y el Anexo 3 de la Ord. 13.893/2021. Aprueba la actualización del COS 2026 en sintonía con el PMOT (Ord. 13.495/2019).`,
+        details: [
+          `Excepciones previas sin comienzo de ejecución ni trámite administrativo aprobado quedan derogadas (Art. 1.1).`,
+          `La Ord. 14.517/2023 se adopta como Línea de Base (LB) para calcular la Contribución de Acción Urbanística (CAU) y los Derechos de Construcción Adicional (DCA) de la Ord. 15.288/2026 (Art. 2.1 y Anexo 1).`
+        ]
+      },
+      {
+        id: `art-3-fos`, topic: `GESTION`, badge: `Artículo 3.1`,
+        title: `Definiciones de Altura Máxima (H), F.O.S. y F.O.S. Remanente`,
+        summary: `Regula el porcentaje máximo de ocupación cubierta/semicubierta y limita las intervenciones sobre la superficie libre restante.`,
+        details: [
+          `F.O.S. (0–100%): computa superficie cubierta y semicubierta (habitables y no habitables); excluye piletas, pérgolas, estacionamientos descubiertos, sótanos y churrasqueras sin techo.`,
+          `F.O.S. Remanente: sobre el terreno no ocupado por el F.O.S., las obras descubiertas (piletas, pérgolas, caminos, churrasqueras, estacionamientos descubiertos) no pueden superar el 40% en lotes ≤ 400 m², 20% en lotes ≤ 2.000 m² y 5% en terrenos mayores. El resto debe destinarse a jardines.`
+        ]
+      },
+      {
+        id: `art-3-inst`, topic: `GESTION`, badge: `Artículo 3° · B y C`,
+        title: `Instrumentos Económicos, RAICT y Compensación de Tierras`,
+        summary: `Articula herramientas financieras y territoriales para equilibrar densidad, infraestructura y preservación paisajística.`,
+        details: [
+          `Contribución por Mejoras, CAU (en ZUEMET, ZUEVIS 1 y 2, ZUE Benito de San Martín / R4 sector 4) y DCA (ej. R4 sectores 4–5 y ZRM1 sector 4 sobre LB FOS 35% y H 8 m; Rec1 sector 3.b sobre LB 750 m²).`,
+          `Compensación de Tierras (C.T.) y C.T. por Densidad (C.T.D.): permite agrupar Unidades Funcionales en lotes menores compensando el faltante mediante una parcela inscrita como Reserva Ambiental Intangible por Compensación de Tierras (RAICT), prohibida de fraccionar.`,
+          `Fondos y entidades: Banco Municipal de Tierras e Inmuebles (BMTI), Fondo de Economía Urbana (FEULDC — Ord. 15.081 y 15.093) y Fondo de Compensación Ambiental (FCA — Ord. 14.990/2025).`
+        ]
+      },
+      {
+        id: `art-3-zue`, topic: `GESTION`, badge: `Artículo 3° · D`,
+        title: `Zonas Urbanas Especiales (ZUE), Proyectos Especiales y Vacíos Urbanos`,
+        summary: `Crea regímenes urbanísticos ad-hoc declarados por ordenanza del HCD, incluyendo la ZUEMET (Metrotranvía) y la ZUEVIS (Vistalba).`,
+        details: [
+          `ZUEMET: área de influencia directa e indirecta del Metrotranvía entre calle La Carrodilla y Estación FFCC Gral. San Martín.`,
+          `Clasificación de ZUE: Institucionales, Sociales (regularización de tejidos atípicos), Patrimoniales y Proyectos Especiales.`,
+          `Vacíos Urbanos (VU > 2.000 m² en zonas urbanas): en terrenos privados, incentiva exenciones fiscales, usos mixtos, planes de redensificación, +15% de F.O.S. (en zonas con FOS ≤ 75%) y hasta +30% de altura máxima.`
+        ]
+      },
+      {
+        id: `art-4-loteos`, topic: `USOS`, badge: `Artículo 4.1.2`,
+        title: `Conjuntos Inmobiliarios, Plaza Interna y Loteos Productivos`,
+        summary: `Establece estándares de apertura urbana, espacios verdes internos obligatorios y conservación productiva.`,
+        details: [
+          `Barrios privados y conjuntos inmobiliarios: deben ceder garita/espera para al menos 2 autos sin invadir vereda y destinar al menos 1/3 del perímetro a parcelas frentistas a calle pública (sin interrumpir la trama vial).`,
+          `Plaza Interna obligatoria: en nuevos barrios privados con > 20 lotes/UF, exige 3 m² por UF con mínimo de 150 m² en ubicación central y accesible (excluye residuales o servidumbres).`,
+          `Loteos Productivos / Turísticos rurales: 80% de superficie matriz bajo RAICT productiva/natural y 20% restante edificable con densidad (Sup. Matriz / Lote Mín.) × 50%.`,
+          `Loteos Industriales: admiten máximo 2 viviendas de vigilancia y hasta 2.000 m² de centro comercial/servicios en área común.`
+        ]
+      },
+      {
+        id: `art-5-8`, topic: `NORMAS`, badge: `Artículos 5°, 6°, 7° y 8°`,
+        title: `Normas Especiales, Prioridad Ord. 13.893/21 y Lotes Preexistentes`,
+        summary: `Compatibiliza zonas de interfaz y montaña y regula parcelas históricas menores al mínimo actual.`,
+        details: [
+          `Artículo 6°: aplicación prioritaria y no subsidiaria de la Ord. 13.893/21 en Las Compuertas, El Carrizal, Ugarteche, Potrerillos, Alto Agrelo y frentistas a Costa Flores (Perdriel).`,
+          `Artículo 7°: tabla gradual de FOS (75% a 35%) y retiros (0 a 3 m) para lotes aprobados por Catastro Provincial menores a la mínima zonal, hasta 2.000 m².`,
+          `Conjuntos habitacionales (Art. 8): retiros entre fachadas con aventanamientos igual a la altura del edificio más alto (mitad de altura si son ciegas o una sola abierta).`
+        ]
+      },
+      {
+        id: `art-14-19`, topic: `MOVILIDAD`, badge: `Artículos 14° a 19°`,
+        title: `Estacionamiento Sostenible, Molestias y Certificaciones`,
+        summary: `Actualiza estándares de movilidad inclusiva, reglas distritales de estacionamiento e incentivos ambientales.`,
+        details: [
+          `Movilidad reducida (Ley 24.314): módulo mínimo de 22,75 m² (6,50 × 3,50 m) siempre dentro del predio propio.`,
+          `Estacionamiento en predios adyacentes: permitido hasta 200 m a la redonda si el terreno no lo permite (excepto PMR).`,
+          `Redondeo (Art. 14.7): decimal ≥ 0,5 redondea hacia arriba (ej. 5,3 → 5 autos; 5,5 → 6 autos).`,
+          `Art. 15°–19°: control de actividades molestas, cargos ambientales (Ord. 14.990/25) e incentivo a certificaciones LEED, EDGE o locales.`
+        ]
+      }
+    ];
+
+    const DISTRICTS_INFO = [
+      { name: `Ciudad y Mayor Drummond`, zones: `ZC, ZCM1, ZPRIL, ZR1, ZRM1, ZRM2, ZRM3, ZRPUC`, note: `Concentra la ZUEMET (Metrotranvía), la Reserva Parque Urbano Cultural (INTA/INTI/Museo Fader) y Parque Ribera Luján.` },
+      { name: `Chacras de Coria y La Puntilla`, zones: `ZCM2, ZCM4, ZCM5, ZPET1, ZREC1, ZR2, ZR4, ZRM1, ZRM5`, note: `Recargo +20% estacionamiento en Esparcimiento/Deporte/Comercio (Art. 14.9.a). ZUE Calle Benito de San Martín y reglas de DCA en R4/ZRM1.` },
+      { name: `Vistalba`, zones: `ZCM2, ZCM3, ZCON, ZRA1, ZRA2, ZRVIT, ZR2, ZR3, ZR5, ZRM2, ZRM5`, note: `Incluye ZUE Pueblo Vistalba 1 y 2 (Expte. 7713/2026) con Master Plan consensuado y fuerte protección del paisaje vitivinícola.` },
+      { name: `Perdriel y Área Industrial`, zones: `ZAGT, ZCA, ZIA, ZI, ZIP, ZIN (PIP), ZPRIL, ZRVIT, ZSER`, note: `Articula producción vitivinícola/agroturística con el corredor industrial RN7 y la franja de 50 m de seguridad sobre el Río Mendoza.` },
+      { name: `Ugarteche y El Carrizal`, zones: `ZCORI, ZIA, ZR3, ZRM1, ZRM2, ZREP (Perilago)`, note: `Prioridad normativa de la Ord. 13.893/21 (Art. 6°). En El Carrizal rige Ley 4.751/1983 sobre el perilago y espejo de agua.` },
+      { name: `Las Compuertas, Cacheuta, Potrerillos y Pedemonte`, zones: `ZCON, ZCORNI, ZPET2, ZRA4, ZREC2, ZRM6, ZRURNI`, note: `Exigen provisión autónoma de agua y energía, resolución hidráulica y aplicación de Ord. 13.893/21 y 14.893/25 (Cacheuta).` }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (with Gemini Notebook Shim API)
+    // =========================================================================
+
+    const DEFAULT_STATE = {
+      activeModule: `usos`,
+      selectedCode: `214`,
+      usosFilter: {
+        search: ``,
+        district: `ALL`,
+        zone: `ALL`,
+        category: `ALL`,
+        status: `ALL`,
+        code: `ALL`
+      },
+      param: {
+        zone: `ZAGT`,
+        area: 1000,
+        front: 20,
+        covered: 350,
+        uf: 1,
+        corner: false,
+        preexisting: false,
+        vacant: false,
+        ruralCtd: false
+      },
+      park: {
+        district: `GENERAL`,
+        use: `RES_COL`,
+        units: 12,
+        area: 300,
+        openArea: 0,
+        front: 15,
+        angle: `90`,
+        sustPct: 0,
+        covered: false,
+        directStreet: false
+      }
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Safe fallback if running outside host
+        }
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById(`status-toast`);
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add(`visible`);
+      window.setTimeout(function () {
+        toast.classList.remove(`visible`);
+      }, 2600);
+    }
+
+    // =========================================================================
+    // MODULE SWITCHING
+    // =========================================================================
+
+    function switchModule(modId) {
+      const modules = [`usos`, `parametros`, `estacionamiento`, `articulado`];
+      appState.activeModule = modId;
+      modules.forEach(function (id) {
+        const panel = document.getElementById(`panel-` + id);
+        const btn = document.getElementById(`tab-btn-` + id);
+        if (panel) {
+          if (id === modId) panel.classList.remove(`hidden-panel`);
+          else panel.classList.add(`hidden-panel`);
+        }
+        if (btn) {
+          if (id === modId) btn.classList.add(`active`);
+          else btn.classList.remove(`active`);
+        }
+      });
+      persistState();
+    }
+
+    // =========================================================================
+    // MODULE 1: USOS DEL SUELO (ANEXO 2)
+    // =========================================================================
+
+    function initUsosControls() {
+      const catSel = document.getElementById(`usos-category`);
+      const codeSel = document.getElementById(`usos-code-filter`);
+      if (catSel) {
+        const cats = Array.from(new Set(USOS_ROWS.map(function (r) { return r.cat; }))).sort();
+        cats.forEach(function (c) {
+          const opt = document.createElement(`option`);
+          opt.value = c;
+          opt.textContent = c;
+          catSel.appendChild(opt);
+        });
+      }
+      if (codeSel) {
+        CONDITIONING_CODES.forEach(function (c) {
+          if (c.code === `1` || c.code === `3`) return;
+          const opt = document.createElement(`option`);
+          opt.value = c.code;
+          opt.textContent = `Cód. ` + c.code + ` — ` + c.label.slice(0, 38);
+          codeSel.appendChild(opt);
+        });
+      }
+      populateZoneDropdown();
+    }
+
+    function populateZoneDropdown() {
+      const distSel = document.getElementById(`usos-district`);
+      const zoneSel = document.getElementById(`usos-zone`);
+      if (!distSel || !zoneSel) return;
+      const dist = distSel.value;
+      const prev = zoneSel.value;
+      const filtered = USOS_ROWS.filter(function (r) { return dist === `ALL` || r.d === dist; });
+      const zones = Array.from(new Set(filtered.map(function (r) { return r.z; }))).sort();
+      zoneSel.innerHTML = `<option value="ALL">Todas las zonas del distrito</option>`;
+      zones.forEach(function (z) {
+        const opt = document.createElement(`option`);
+        opt.value = z;
+        opt.textContent = z;
+        zoneSel.appendChild(opt);
+      });
+      if (zones.indexOf(prev) !== -1) zoneSel.value = prev;
+      else zoneSel.value = `ALL`;
+    }
+
+    function onDistrictChange() {
+      populateZoneDropdown();
+      onUsosFilterChange();
+    }
+
+    function onUsosFilterChange() {
+      const s = document.getElementById(`usos-search`);
+      const d = document.getElementById(`usos-district`);
+      const z = document.getElementById(`usos-zone`);
+      const c = document.getElementById(`usos-category`);
+      const st = document.getElementById(`usos-status`);
+      const cf = document.getElementById(`usos-code-filter`);
+      appState.usosFilter = {
+        search: s ? s.value.trim() : ``,
+        district: d ? d.value : `ALL`,
+        zone: z ? z.value : `ALL`,
+        category: c ? c.value : `ALL`,
+        status: st ? st.value : `ALL`,
+        code: cf ? cf.value : `ALL`
+      };
+      renderUsosTable();
+      renderCondInspector();
+      persistState();
+    }
+
+    function selectCondCode(code) {
+      appState.selectedCode = code;
+      renderCondInspector();
+      persistState();
+    }
+
+    function renderCondInspector() {
+      const box = document.getElementById(`cond-inspector`);
+      if (!box) return;
+      const activeCode = appState.usosFilter.code !== `ALL` ? appState.usosFilter.code : appState.selectedCode;
+      const selectedObj = CONDITIONING_CODES.find(function (c) { return c.code === activeCode; }) || CONDITIONING_CODES[5];
+      const chipsHtml = CONDITIONING_CODES.filter(function (c) { return c.code !== `1` && c.code !== `3`; })
+        .map(function (c) {
+          const isSel = c.code === selectedObj.code;
+          return `<button type="button" class="code-chip" style="${isSel ? `background:var(--primary);color:var(--on-primary);` : ``}" onclick="selectCondCode('${c.code}')">${c.code}</button>`;
+        }).join(` `);
+
+      box.innerHTML = `
+        <div class="cond-card selected" style="grid-column: 1 / -1;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-xs); margin-bottom:var(--space-xs);">
+            <strong style="font-size:0.95rem; color:var(--secondary);">Código ${selectedObj.code} · ${selectedObj.label}</strong>
+            <span class="status-badge ${selectedObj.type === `ok` ? `status-ok` : selectedObj.type === `no` ? `status-no` : `status-cond`}">
+              ${selectedObj.type === `ok` ? `Permitido` : selectedObj.type === `no` ? `No Permitido` : `Condicionado`}
+            </span>
+          </div>
+          <p style="margin:0 0 var(--space-sm) 0; font-size:0.875rem;">${selectedObj.desc}</p>
+          <div style="display:flex; flex-wrap:wrap; gap:4px; align-items:center;">
+            <span class="field-hint" style="margin-right:4px;">Códigos 21–228:</span>
+            ${chipsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderUsosTable() {
+      const tbody = document.getElementById(`usos-tbody`);
+      const meta = document.getElementById(`usos-count-meta`);
+      if (!tbody) return;
+      const f = appState.usosFilter;
+      const q = f.search.toLowerCase();
+
+      const rows = USOS_ROWS.filter(function (r) {
+        if (f.district !== `ALL` && r.d !== f.district) return false;
+        if (f.zone !== `ALL` && r.z !== f.zone) return false;
+        if (f.category !== `ALL` && r.cat !== f.category) return false;
+        if (f.status === `1` && !r.codes.includes(`1`)) return false;
+        if (f.status === `3` && !r.codes.includes(`3`)) return false;
+        if (f.status === `COND` && (r.codes.includes(`1`) || r.codes.includes(`3`))) return false;
+        if (f.code !== `ALL` && !r.codes.includes(f.code)) return false;
+        if (q && !(r.uso.toLowerCase().includes(q) || r.cat.toLowerCase().includes(q) || r.z.toLowerCase().includes(q) || r.d.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      if (meta) meta.textContent = rows.length + ` registros coincidentes (Anexo 2)`;
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:var(--space-lg); color:var(--on-surface-variant);">No hay combinaciones de uso y zona para este filtro. Pruebe seleccionando "Todos los distritos" o limpiando la búsqueda.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(function (r) {
+        const isPermitido = r.codes.includes(`1`);
+        const isNo = r.codes.includes(`3`);
+        const badgeCls = isPermitido ? `status-ok` : isNo ? `status-no` : `status-cond`;
+        const badgeTxt = isPermitido ? `Permitido` : isNo ? `No Permitido` : `Condicionado`;
+        const codeBtns = r.codes.map(function (cd) {
+          return `<button type="button" class="code-chip" onclick="selectCondCode('${cd}')">${cd}</button>`;
+        }).join(` `);
+        return `
+          <tr>
+            <td><strong>${r.d}</strong></td>
+            <td><span class="field-hint" style="display:block;">${r.cat}</span>${r.uso}</td>
+            <td><span class="status-badge status-info">${r.z}</span></td>
+            <td><span class="status-badge ${badgeCls}">${badgeTxt}</span></td>
+            <td>${codeBtns}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // MODULE 2: PARAMETROS URBANISTICOS (ART. 3°, 5°, 7°)
+    // =========================================================================
+
+    function initParamControls() {
+      const sel = document.getElementById(`param-zone`);
+      if (!sel) return;
+      ZONES_SPECS.forEach(function (z) {
+        const opt = document.createElement(`option`);
+        opt.value = z.code;
+        opt.textContent = z.code + ` — ` + z.name;
+        sel.appendChild(opt);
+      });
+    }
+
+    function syncAreaFromSlider(val) {
+      const numEl = document.getElementById(`param-area-num`);
+      if (numEl) numEl.value = val;
+      onParamChange();
+    }
+
+    function syncAreaFromNumber(val) {
+      const slEl = document.getElementById(`param-area-range`);
+      if (slEl) slEl.value = Math.min(25000, Math.max(150, Number(val) || 150));
+      onParamChange();
+    }
+
+    function loadParamPreset(key) {
+      const presets = {
+        chacras_r4: { zone: `ZR3`, area: 350, front: 12, covered: 220, uf: 1, corner: false, preexisting: false, vacant: false, ruralCtd: false },
+        vistalba_rvit: { zone: `ZRVIT`, area: 6000, front: 50, covered: 1200, uf: 6, corner: false, preexisting: false, vacant: false, ruralCtd: true },
+        pet1_oficina: { zone: `ZPET1`, area: 2500, front: 35, covered: 4100, uf: 1, corner: false, preexisting: false, vacant: false, ruralCtd: false },
+        vacio_urbano: { zone: `ZCM4`, area: 2400, front: 30, covered: 1600, uf: 1, corner: true, preexisting: false, vacant: true, ruralCtd: false },
+        lote_chico: { zone: `ZAGT`, area: 450, front: 12, covered: 200, uf: 1, corner: false, preexisting: true, vacant: false, ruralCtd: false }
+      };
+      const p = presets[key];
+      if (!p) return;
+      appState.param = Object.assign({}, p);
+      applyParamToDOM();
+      calculateParam();
+      persistState();
+    }
+
+    function applyParamToDOM() {
+      const p = appState.param;
+      const setVal = function (id, val) { const el = document.getElementById(id); if (el) el.value = val; };
+      const setChk = function (id, val) { const el = document.getElementById(id); if (el) el.checked = !!val; };
+      setVal(`param-zone`, p.zone);
+      setVal(`param-area-num`, p.area);
+      setVal(`param-area-range`, Math.min(25000, Math.max(150, p.area)));
+      setVal(`param-front`, p.front);
+      setVal(`param-covered`, p.covered);
+      setVal(`param-uf`, p.uf);
+      setChk(`param-corner`, p.corner);
+      setChk(`param-preexisting`, p.preexisting);
+      setChk(`param-vacant`, p.vacant);
+      setChk(`param-rural-ctd`, p.ruralCtd);
+    }
+
+    function onParamChange() {
+      const getVal = function (id, def) { const el = document.getElementById(id); return el ? el.value : def; };
+      const getChk = function (id) { const el = document.getElementById(id); return el ? el.checked : false; };
+      appState.param = {
+        zone: getVal(`param-zone`, `ZAGT`),
+        area: Math.max(1, Number(getVal(`param-area-num`, 1000)) || 1000),
+        front: Math.max(1, Number(getVal(`param-front`, 20)) || 20),
+        covered: Math.max(0, Number(getVal(`param-covered`, 350)) || 0),
+        uf: Math.max(1, Math.round(Number(getVal(`param-uf`, 1)) || 1)),
+        corner: getChk(`param-corner`),
+        preexisting: getChk(`param-preexisting`),
+        vacant: getChk(`param-vacant`),
+        ruralCtd: getChk(`param-rural-ctd`)
+      };
+      calculateParam();
+      persistState();
+    }
+
+    function calculateParam() {
+      const p = appState.param;
+      const spec = ZONES_SPECS.find(function (z) { return z.code === p.zone; }) || ZONES_SPECS[0];
+      const tag = document.getElementById(`param-zone-tag`);
+      if (tag) tag.textContent = spec.code + ` · ` + spec.name;
+
+      // 1. Minimum lot check (70% if corner)
+      const factorCorner = p.corner ? 0.70 : 1.0;
+      const reqArea = spec.minArea > 0 ? Math.round(spec.minArea * factorCorner) : 0;
+      const reqFront = spec.minFront > 0 ? Number((spec.minFront * factorCorner).toFixed(2)) : 0;
+      const areaOk = reqArea === 0 || p.area >= reqArea;
+      const frontOk = reqFront === 0 || p.front >= reqFront;
+
+      // 2. Art. 7° Preexisting table vs standard FOS/setbacks
+      let effFos = spec.fos !== null ? spec.fos : 35;
+      let effRf = spec.rf;
+      let effRl = spec.rl;
+      let effRp = spec.rp;
+      let appliedArt7 = false;
+
+      if (p.preexisting && p.area <= 2000 && (!areaOk || p.area < spec.minArea)) {
+        const row = PREEXISTING_TABLE.find(function (r) { return p.area <= r.max; });
+        if (row) {
+          effFos = row.fos;
+          effRf = row.rf;
+          effRl = row.rl;
+          effRp = row.rp;
+          appliedArt7 = true;
+        }
+      }
+
+      // Corner exception for ZAGT <= 749 m²
+      if (spec.code === `ZAGT` && p.corner && p.area <= 749) {
+        effRf = 3;
+      }
+
+      // Vacant urban bonus (Art. 3.D.d.3.2: +15% FOS if FOS <= 75%, +30% H)
+      let vacantBonusApplied = false;
+      let effH = spec.hMax;
+      if (p.vacant && p.area > 2000 && effFos <= 75) {
+        effFos = Math.min(100, Number((effFos * 1.15).toFixed(1)));
+        effH = Number((spec.hMax * 1.30).toFixed(1));
+        vacantBonusApplied = true;
+      }
+
+      const maxFosM2 = Math.round((p.area * effFos) / 100);
+      const remArea = Math.max(0, p.area - maxFosM2);
+
+      // FOS Remanente (Art. 3.1: 40% <=400, 20% <=2000, 5% >2000)
+      let remPctAllowed = 5;
+      if (p.area <= 400) remPctAllowed = 40;
+      else if (p.area <= 2000) remPctAllowed = 20;
+      const remUsableM2 = Math.round((remArea * remPctAllowed) / 100);
+      const remGardenM2 = Math.max(0, remArea - remUsableM2);
+
+      // Outputs DOM
+      const outLot = document.getElementById(`out-lot-status`);
+      const outLotDet = document.getElementById(`out-lot-detail`);
+      if (outLot && outLotDet) {
+        if (appliedArt7) {
+          outLot.textContent = `Aplica Art. 7°`;
+          outLot.style.color = `var(--tertiary)`;
+          outLotDet.textContent = `Parcela preexistente ≤ 2.000 m². Normas ajustadas por tabla gradual.`;
+        } else if (areaOk && frontOk) {
+          outLot.textContent = `Cumple`;
+          outLot.style.color = `var(--positive)`;
+          outLotDet.textContent = reqArea > 0 ? `Mínimo exigido: ` + reqArea + ` m² · Frente ≥ ` + reqFront + ` m.` : `Sin mínimo obligatorio en esta zona.`;
+        } else {
+          outLot.textContent = `Bajo mínima`;
+          outLot.style.color = `var(--error)`;
+          outLotDet.textContent = `Requiere ` + reqArea + ` m² y ` + reqFront + ` m de frente (o aplicar Art. 7° / RAICT).`;
+        }
+      }
+
+      const outFosPct = document.getElementById(`out-fos-pct`);
+      const outFosM2 = document.getElementById(`out-fos-m2`);
+      if (outFosPct && outFosM2) {
+        outFosPct.textContent = effFos + `%`;
+        outFosM2.textContent = `Hasta ` + maxFosM2.toLocaleString(`es-AR`) + ` m² en planta` + (vacantBonusApplied ? ` (+15% VU)` : ``) + `.`;
+      }
+
+      const outRemM2 = document.getElementById(`out-rem-m2`);
+      const outRemDet = document.getElementById(`out-rem-detail`);
+      if (outRemM2 && outRemDet) {
+        outRemM2.textContent = remUsableM2.toLocaleString(`es-AR`) + ` m²`;
+        outRemDet.textContent = remPctAllowed + `% del remanente (` + remArea.toLocaleString(`es-AR`) + ` m²) para pileta/pérgola; ` + remGardenM2.toLocaleString(`es-AR`) + ` m² jardín.`;
+      }
+
+      const outH = document.getElementById(`out-height`);
+      const outFot = document.getElementById(`out-fot-detail`);
+      if (outH && outFot) {
+        outH.textContent = effH + ` m`;
+        if (spec.fot) {
+          const baseFotM2 = Math.round((p.area * spec.fot) / 100);
+          const maxFot180M2 = Math.round((p.area * 180) / 100);
+          const excess = Math.max(0, p.covered - baseFotM2);
+          outFot.textContent = `FOT base ` + spec.fot + `% (` + baseFotM2.toLocaleString(`es-AR`) + ` m²).` + (excess > 0 && p.covered <= maxFot180M2 ? ` Exceso: ` + excess + ` m² (aporte 20% CAM).` : p.covered > maxFot180M2 ? ` Supera tope 180%.` : ` Dentro de FOT base.`);
+        } else {
+          outFot.textContent = vacantBonusApplied ? `Incluye +30% por Vacío Urbano.` : `Altura máxima edificable desde cota natural.`;
+        }
+      }
+
+      // Render SVG Parcel Diagram
+      renderParcelSVG(effFos, effRf, effRl, effRp, remPctAllowed, spec.code);
+
+      // Render Spec Sheet & Extra Instruments Notes
+      const specTitle = document.getElementById(`spec-zone-title`);
+      const specGrid = document.getElementById(`spec-grid`);
+      const extraNotes = document.getElementById(`param-extra-notes`);
+      if (specTitle) specTitle.textContent = `Ficha Normativa · ` + spec.code + ` — ` + spec.name;
+      if (specGrid) {
+        specGrid.innerHTML = `
+          <div class="spec-item"><strong>Superficie / Lado Mín.</strong><span>${spec.minArea ? spec.minArea.toLocaleString(`es-AR`) + ` m²` : `No establecido`} · ${spec.minFront ? spec.minFront + ` m` : `No obligatorio`}</span></div>
+          <div class="spec-item"><strong>F.O.S. / Naturalidad</strong><span>${spec.fos !== null ? spec.fos + `%` : `No establecido`} ${spec.naturalidad ? `· Nat. mín. ` + spec.naturalidad + `%` : ``}</span></div>
+          <div class="spec-item"><strong>Retiros (F / Lat / Post)</strong><span>F: ${effRf} m · Lat: ${effRl} m · Post: ${effRp} m</span></div>
+          <div class="spec-item"><strong>Esquinas</strong><span>${spec.cornerRule}</span></div>
+          <div class="spec-item"><strong>Veredas</strong><span>${spec.veredas}</span></div>
+          <div class="spec-item"><strong>Cierres y Fachadas</strong><span>${spec.cierres}</span></div>
+        `;
+      }
+
+      if (extraNotes) {
+        const lines = [spec.notes];
+        if (p.uf > 1) {
+          const plazaM2 = p.uf > 20 ? Math.max(150, p.uf * 3) : 0;
+          if (plazaM2 > 0) {
+            lines.push(`<strong>Plaza Interna (Art. 4.1.2.b):</strong> Por tener más de 20 UF (` + p.uf + `), exige espacio verde recreativo común de <strong>` + plazaM2 + ` m²</strong> (3 m²/UF, mín. 150 m²).`);
+          }
+          if (spec.minArea > 0) {
+            const ufTeoricas = p.ruralCtd ? Math.floor((p.area / spec.minArea) * 0.5) : Math.floor(p.area / spec.minArea);
+            if (p.ruralCtd) {
+              lines.push(`<strong>Loteo Productivo/Turístico (Art. 4.1.2.b):</strong> 80% (` + Math.round(p.area * 0.8).toLocaleString(`es-AR`) + ` m²) bajo RAICT y 20% edificable (` + Math.round(p.area * 0.2).toLocaleString(`es-AR`) + ` m²). Densidad máx.: <strong>` + ufTeoricas + ` UF</strong>.`);
+            } else {
+              lines.push(`<strong>Compensación de Tierras por Densidad (Art. 3.B.5.2):</strong> Sup. Matriz / Lote Mín. = <strong>` + ufTeoricas + ` UF</strong> admisibles agrupables compensando faltante como RAICT.`);
+            }
+          }
+        }
+        extraNotes.innerHTML = lines.join(`<br>`);
+      }
+    }
+
+    function renderParcelSVG(fosPct, rf, rl, rp, remPct, zoneCode) {
+      const svg = document.getElementById(`parcel-svg`);
+      if (!svg) return;
+      // Lot rectangle inside 640x260
+      const lx = 70, ly = 24, lw = 340, lh = 190;
+      const rfPx = Math.min(48, rf * 3.5);
+      const rlPx = Math.min(44, rl * 2);
+      const rpPx = Math.min(34, rp * 3.5);
+
+      const buildAvailW = Math.max(40, lw - rlPx * 2);
+      const buildAvailH = Math.max(40, lh - rfPx - rpPx);
+      const areaRatio = Math.max(0.1, Math.min(0.95, fosPct / 100));
+      const sideScale = Math.sqrt(areaRatio);
+      const bw = Math.round(buildAvailW * sideScale);
+      const bh = Math.round(buildAvailH * sideScale);
+      const bx = Math.round(lx + rlPx + (buildAvailW - bw) / 2);
+      const by = Math.round(ly + rfPx);
+
+      const remW = Math.round((lw - bw) * (remPct / 100));
+
+      svg.innerHTML = `
+        <rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" fill="var(--positive-bg)" stroke="var(--outline)" stroke-width="2"/>
+        <!-- Street at top -->
+        <rect x="${lx - 20}" y="4" width="${lw + 40}" height="16" fill="var(--surface-container-high)"/>
+        <text x="${lx + lw / 2}" y="15" text-anchor="middle" font-family="Geist Mono" font-size="9" font-weight="600" fill="var(--on-surface-variant)">LÍNEA MUNICIPAL / CALLE PÚBLICA</text>
+        <!-- Setback lines -->
+        ${rf > 0 ? `<line x1="${lx}" y1="${ly + rfPx}" x2="${lx + lw}" y2="${ly + rfPx}" stroke="var(--secondary)" stroke-dasharray="4 3" stroke-width="1.5"/>` : ``}
+        ${rp > 0 ? `<line x1="${lx}" y1="${ly + lh - rpPx}" x2="${lx + lw}" y2="${ly + lh - rpPx}" stroke="var(--secondary)" stroke-dasharray="4 3" stroke-width="1.5"/>` : ``}
+        <!-- Remanente usable strip -->
+        <rect x="${lx + 8}" y="${by + bh + 6}" width="${Math.max(24, Math.min(lw - 16, remW + 80))}" height="22" rx="2" fill="var(--warning-bg)" stroke="var(--data-2)"/>
+        <text x="${lx + 14}" y="${by + bh + 20}" font-family="Geist Mono" font-size="9" fill="var(--tertiary)">F.O.S. Remanente máx. ${remPct}% (pileta/pérgola)</text>
+        <!-- Building footprint -->
+        <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="2" fill="var(--data-1)" fill-opacity="0.88" stroke="var(--outline)" stroke-width="1.5"/>
+        <text x="${bx + bw / 2}" y="${by + bh / 2 - 4}" text-anchor="middle" font-family="Source Serif 4" font-size="14" font-weight="600" fill="var(--on-primary)">F.O.S. ${fosPct}%</text>
+        <text x="${bx + bw / 2}" y="${by + bh / 2 + 12}" text-anchor="middle" font-family="Geist Mono" font-size="9" fill="var(--on-primary)">Zona ${zoneCode}</text>
+        <!-- Legend on right -->
+        <g transform="translate(432, 32)">
+          <rect x="0" y="0" width="12" height="12" fill="var(--data-1)"/>
+          <text x="20" y="10" font-family="Plus Jakarta Sans" font-size="11" fill="var(--on-surface)">Área Edificable (F.O.S.)</text>
+          <rect x="0" y="24" width="12" height="12" fill="var(--positive-bg)" stroke="var(--positive)"/>
+          <text x="20" y="34" font-family="Plus Jakarta Sans" font-size="11" fill="var(--on-surface)">Jardín / Paisajismo Libre</text>
+          <rect x="0" y="48" width="12" height="12" fill="var(--warning-bg)" stroke="var(--data-2)"/>
+          <text x="20" y="58" font-family="Plus Jakarta Sans" font-size="11" fill="var(--on-surface)">F.O.S. Remanente (${remPct}%)</text>
+          <text x="0" y="92" font-family="Geist Mono" font-size="10" font-weight="600" fill="var(--secondary)">RETIROS APLICADOS:</text>
+          <text x="0" y="110" font-family="Geist Mono" font-size="10" fill="var(--on-surface-variant)">Frontal: ${rf} m</text>
+          <text x="0" y="126" font-family="Geist Mono" font-size="10" fill="var(--on-surface-variant)">Bilateral: ${rl} m</text>
+          <text x="0" y="142" font-family="Geist Mono" font-size="10" fill="var(--on-surface-variant)">Posterior: ${rp} m</text>
+        </g>
+      `;
+    }
+
+    // =========================================================================
+    // MODULE 3: CALCULADORA DE ESTACIONAMIENTO (ART. 14°)
+    // =========================================================================
+
+    function syncSustFromSlider(val) {
+      const n = document.getElementById(`park-sust-num`);
+      if (n) n.value = val;
+      onParkChange();
+    }
+
+    function syncSustFromNumber(val) {
+      const s = document.getElementById(`park-sust-range`);
+      if (s) s.value = Math.min(30, Math.max(0, Number(val) || 0));
+      onParkChange();
+    }
+
+    function loadParkPreset(key) {
+      const presets = {
+        chacras_bar: { district: `CHACRAS_PUNTILLA`, use: `ESP_BAR`, units: 1, area: 320, openArea: 80, front: 14, angle: `90`, sustPct: 0, covered: false, directStreet: false },
+        ciudad_edificio: { district: `GENERAL`, use: `RES_COL`, units: 28, area: 2100, openArea: 0, front: 22, angle: `90`, sustPct: 20, covered: true, directStreet: false },
+        pet_oficinas: { district: `PET`, use: `COM_PET`, units: 1, area: 650, openArea: 0, front: 25, angle: `35`, sustPct: 0, covered: false, directStreet: false },
+        clinica_salud: { district: `GENERAL`, use: `SALUD_CONS`, units: 12, area: 480, openArea: 0, front: 18, angle: `90`, sustPct: 15, covered: false, directStreet: false }
+      };
+      const p = presets[key];
+      if (!p) return;
+      appState.park = Object.assign({}, p);
+      applyParkToDOM();
+      calculatePark();
+      persistState();
+    }
+
+    function applyParkToDOM() {
+      const p = appState.park;
+      const setVal = function (id, val) { const el = document.getElementById(id); if (el) el.value = val; };
+      const setChk = function (id, val) { const el = document.getElementById(id); if (el) el.checked = !!val; };
+      setVal(`park-district`, p.district);
+      setVal(`park-use`, p.use);
+      setVal(`park-units`, p.units);
+      setVal(`park-area`, p.area);
+      setVal(`park-open-area`, p.openArea);
+      setVal(`park-front`, p.front);
+      setVal(`park-angle`, p.angle);
+      setVal(`park-sust-num`, p.sustPct);
+      setVal(`park-sust-range`, p.sustPct);
+      setChk(`park-covered`, p.covered);
+      setChk(`park-direct-street`, p.directStreet);
+    }
+
+    function onParkChange() {
+      const getVal = function (id, def) { const el = document.getElementById(id); return el ? el.value : def; };
+      const getChk = function (id) { const el = document.getElementById(id); return el ? el.checked : false; };
+      appState.park = {
+        district: getVal(`park-district`, `GENERAL`),
+        use: getVal(`park-use`, `RES_COL`),
+        units: Math.max(1, Number(getVal(`park-units`, 1)) || 1),
+        area: Math.max(0, Number(getVal(`park-area`, 0)) || 0),
+        openArea: Math.max(0, Number(getVal(`park-open-area`, 0)) || 0),
+        front: Math.max(4, Number(getVal(`park-front`, 12)) || 12),
+        angle: getVal(`park-angle`, `90`),
+        sustPct: Math.min(30, Math.max(0, Number(getVal(`park-sust-num`, 0)) || 0)),
+        covered: getChk(`park-covered`),
+        directStreet: getChk(`park-direct-street`)
+      };
+      calculatePark();
+      persistState();
+    }
+
+    function roundOrd147(val) {
+      // Art. 14.7: decimal >= 0.5 rounds up, < 0.5 rounds down (e.g. 5.3 -> 5, 5.5 -> 6)
+      const floor = Math.floor(val);
+      return (val - floor) >= 0.5 ? Math.ceil(val) : floor;
+    }
+
+    function calculatePark() {
+      const p = appState.park;
+      const regTag = document.getElementById(`park-regime-tag`);
+      if (regTag) {
+        regTag.textContent = p.district === `CHACRAS_PUNTILLA` ? `La Puntilla / Chacras (+20%)` : p.district === `PET` ? `ZPET 1 y ZPET 2` : `Régimen General`;
+      }
+
+      let rawCars = 0;
+      let estSurfaceM2 = 0;
+      let courtesyCars = 0;
+      let pmrCars = 0;
+      let baseBikes = 0;
+      let maxSustAllowed = 0;
+      let surchargeApplied = false;
+      let formulaDesc = ``;
+
+      // Standard area per light car module ~ 12.5 m² (2.5 x 5.0 m) when ordinance states % of area
+      const MODULE_M2 = 12.5;
+
+      if (p.use === `RES_IND`) {
+        const perUnit = p.district === `PET` ? 2 : 1;
+        rawCars = p.units * perUnit;
+        maxSustAllowed = p.district === `PET` ? 0 : 20;
+        formulaDesc = perUnit + ` cochera(s) por unidad habitacional.`;
+      } else if (p.use === `RES_COL`) {
+        const perUnit = p.district === `PET` ? 1.5 : 1;
+        rawCars = p.units * perUnit;
+        courtesyCars = Math.floor(p.units / 25) * 5;
+        maxSustAllowed = p.district === `PET` ? 0 : 20;
+        formulaDesc = perUnit + ` espacio(s) por UF` + (courtesyCars > 0 ? ` + ` + courtesyCars + ` espacios de cortesía (5 cada 25 UF).` : `.`);
+      } else if (p.use === `COM_T1`) {
+        estSurfaceM2 = p.area * 0.30;
+        rawCars = estSurfaceM2 / MODULE_M2;
+        if (p.district === `CHACRAS_PUNTILLA`) {
+          rawCars *= 1.20;
+          estSurfaceM2 *= 1.20;
+          surchargeApplied = true;
+        }
+        const carsIntTemp = roundOrd147(rawCars);
+        pmrCars = carsIntTemp >= 1 ? Math.max(1, Math.floor(carsIntTemp / 20)) : 0;
+        formulaDesc = `30% de superficie cubierta` + (surchargeApplied ? ` + 20% recargo Chacras/La Puntilla` : ``) + `.`;
+      } else if (p.use === `COM_PET`) {
+        rawCars = p.area / 20;
+        formulaDesc = `ZPET 1 y 2: 1 plaza cada 20 m² de superficie cubierta destinada.`;
+      } else if (p.use === `ESP_BAR`) {
+        estSurfaceM2 = (p.area + p.openArea) * 0.25;
+        rawCars = estSurfaceM2 / MODULE_M2;
+        if (p.district === `CHACRAS_PUNTILLA`) {
+          rawCars *= 1.20;
+          estSurfaceM2 *= 1.20;
+          surchargeApplied = true;
+        }
+        const carsIntTemp = roundOrd147(rawCars);
+        pmrCars = Math.floor(carsIntTemp / 20);
+        formulaDesc = `25% de superficie destinada (cubierta/descubierta)` + (surchargeApplied ? ` + 20% recargo Chacras/La Puntilla` : ``) + `.`;
+      } else if (p.use === `ESP_PARQUE`) {
+        estSurfaceM2 = p.area * 0.20 + p.openArea * 0.10;
+        rawCars = estSurfaceM2 / MODULE_M2;
+        if (p.district === `CHACRAS_PUNTILLA`) {
+          rawCars *= 1.20;
+          estSurfaceM2 *= 1.20;
+          surchargeApplied = true;
+        }
+        formulaDesc = `20% superficie cubierta + 10% superficie descubierta` + (surchargeApplied ? ` + 20% recargo Chacras/La Puntilla` : ``) + `.`;
+      } else if (p.use === `SALUD_CONS`) {
+        rawCars = Math.max(p.units, p.area / 50);
+        pmrCars = Math.floor(p.units / 10);
+        baseBikes = Math.floor(p.units / 4);
+        maxSustAllowed = 30;
+        formulaDesc = `1 por consultorio o cada 50 m²; PMR 1 c/10 consultorios; Bicis 1 c/4 consultorios.`;
+      } else if (p.use === `SALUD_CLIN`) {
+        rawCars = (p.units / 2) + ((p.area * 0.04) / MODULE_M2);
+        pmrCars = Math.floor(p.units / 10);
+        maxSustAllowed = 30;
+        formulaDesc = `1 cada 2 habitaciones + 4% de superficie cubierta para personal interno.`;
+      } else if (p.use === `IND`) {
+        estSurfaceM2 = p.area * 0.10;
+        rawCars = estSurfaceM2 / MODULE_M2;
+        baseBikes = Math.floor(roundOrd147(rawCars) / 10);
+        formulaDesc = `10% de superficie industrial + 1 bici cada 10 autos + estacionamiento interno de vehículos pesados de la empresa.`;
+      } else if (p.use === `DEP`) {
+        estSurfaceM2 = p.area * 0.05;
+        rawCars = estSurfaceM2 / MODULE_M2;
+        baseBikes = Math.floor(roundOrd147(rawCars) / 10);
+        formulaDesc = `5% de superficie de depósito + 1 bici cada 10 autos + estacionamiento interno de vehículos pesados.`;
+      }
+
+      // Sustainable conversion check (Art. 14.4.e / 14.6 / 14.9.a)
+      let effectiveSustPct = Math.min(p.sustPct, maxSustAllowed);
+      if (p.district === `CHACRAS_PUNTILLA` && (p.use === `COM_T1` || p.use === `ESP_BAR` || p.use === `ESP_PARQUE`)) {
+        effectiveSustPct = 0;
+      }
+
+      const baseCarsRounded = roundOrd147(rawCars);
+      let convertedUnits = 0;
+      if (effectiveSustPct > 0 && baseCarsRounded > 1) {
+        convertedUnits = Math.floor((baseCarsRounded * effectiveSustPct) / 100);
+      }
+      const finalCars = Math.max(0, baseCarsRounded - convertedUnits) + courtesyCars;
+      // Approximate equivalence: 1 light car space can host multiple bikes/motos if converted
+      const totalBikes = baseBikes + (convertedUnits * 4);
+      const totalParkingM2 = estSurfaceM2 > 0 ? Math.round(estSurfaceM2) : Math.round(finalCars * MODULE_M2);
+
+      // Lane width (Art. 14.4)
+      const laneW = p.angle === `90` ? `5,50 m` : p.angle === `35` ? `4,00 m` : `3,00 m`;
+      const laneDir = p.angle === `90` ? `Doble sentido` : `Un solo sentido`;
+
+      // Update outputs
+      const outCars = document.getElementById(`park-out-cars`);
+      const outCarsNote = document.getElementById(`park-out-cars-note`);
+      if (outCars && outCarsNote) {
+        outCars.textContent = finalCars + ` plazas`;
+        outCarsNote.textContent = `Cálculo base: ` + rawCars.toFixed(2) + ` → ` + baseCarsRounded + ` (redondeo 14.7)` + (courtesyCars ? ` + ` + courtesyCars + ` cortesía` : ``) + `.`;
+      }
+
+      const outPmr = document.getElementById(`park-out-pmr`);
+      const outPmrNote = document.getElementById(`park-out-pmr-note`);
+      if (outPmr && outPmrNote) {
+        outPmr.textContent = pmrCars + ` mód.`;
+        outPmrNote.textContent = pmrCars > 0 ? (pmrCars * 22.75).toFixed(2) + ` m² (6,50×3,50 m c/u) dentro del predio.` : `Sin mínimo PMR obligatorio para esta escala (ver Ley 24.314).`;
+      }
+
+      const outBikes = document.getElementById(`park-out-bikes`);
+      const outBikesNote = document.getElementById(`park-out-bikes-note`);
+      if (outBikes && outBikesNote) {
+        outBikes.textContent = totalBikes + ` esp.`;
+        outBikesNote.textContent = convertedUnits > 0 ? `Incluye ` + convertedUnits + ` plaza(s) convertidas al ` + effectiveSustPct + `%.` : `Mínimo reglamentario según rubro.`;
+      }
+
+      const outLane = document.getElementById(`park-out-lane`);
+      const outAreaNote = document.getElementById(`park-out-area-note`);
+      if (outLane && outAreaNote) {
+        outLane.textContent = laneW;
+        outAreaNote.textContent = laneDir + ` · Sup. estimada plazas: ~` + totalParkingM2 + ` m² (sin circulaciones).`;
+      }
+
+      const sustHint = document.getElementById(`park-sust-hint`);
+      if (sustHint) {
+        if (p.district === `CHACRAS_PUNTILLA` && (p.use === `COM_T1` || p.use === `ESP_BAR` || p.use === `ESP_PARQUE`)) {
+          sustHint.textContent = `En La Puntilla y Chacras de Coria NO se aplica equivalencia 14.4.e en Comercio/Esparcimiento/Deporte.`;
+        } else if (maxSustAllowed === 0) {
+          sustHint.textContent = `Este rubro o régimen especial requiere el 100% de plazas de vehículos livianos.`;
+        } else {
+          sustHint.textContent = `Conversión habilitada hasta ` + maxSustAllowed + `% (aplicado: ` + effectiveSustPct + `% → ` + convertedUnits + ` plaza(s)).`;
+        }
+      }
+
+      const bd = document.getElementById(`park-breakdown`);
+      if (bd) {
+        bd.innerHTML = `
+          <div><strong>Regla aplicada:</strong> ${formulaDesc}</div>
+          <div><strong>Criterio de redondeo (Art. 14.7):</strong> Sobre la superficie neta afectada a la actividad (excluye circulación, depósitos, baños y cocinas), decimales ≥ 0,5 redondean hacia arriba.</div>
+          <div><strong>Adyacencias (Art. 14.10.c):</strong> Si el predio no permite alojar las plazas, pueden proponerse en otro predio hasta <strong>200 m a la redonda</strong>, excepto los módulos PMR que deben ubicarse sin excepción dentro del propio terreno.</div>
+          <div><strong>Isla de calor y arbolado (Art. 14.9):</strong> Los espacios de estacionamiento deben contar con cubiertas naturales (forestación) o artificiales. No pueden invadir retiros reglamentarios ni patios de iluminación.</div>
+        `;
+      }
+
+      const alerts = document.getElementById(`park-alerts`);
+      if (alerts) {
+        const warns = [];
+        if (p.covered) warns.push(`• <strong>Cómputo en F.O.S. (Art. 14.2):</strong> Por ser cocheras cubiertas o semicubiertas, su superficie computa íntegramente dentro del F.O.S. máximo de la zona.`);
+        if (p.directStreet) {
+          if (p.front <= 10) warns.push(`• <strong>Cocheras a vía pública (Art. 14.4.c):</strong> Lote ≤ 10 m de frente: obligatorio dejar <strong>1 espacio de estacionamiento público</strong> sobre la calzada adyacente al cordón (sin computar puentes de acceso).`);
+          else warns.push(`• <strong>Cocheras a vía pública (Art. 14.4.c):</strong> Lote > 10 m de frente: puede ocupar como máximo el <strong>70% del frente (` + (p.front * 0.7).toFixed(1) + ` m)</strong> con accesos directos y debe prever estacionamiento público en calzada.`);
+        }
+        if (p.use === `COM_T1` && p.area > 300) {
+          warns.push(`• <strong>Vehículos pesados:</strong> Comercio minorista/mayorista > 300 m² requiere espacio interno de carga, descarga y maniobra dentro del predio.`);
+        }
+        if (warns.length === 0) warns.push(`• Verifique que los accesos y salidas cumplan el Art. V.4.3 del Código de Edificación (Ord. 36/70) y no queden vehículos detenidos sobre circulaciones.`);
+        alerts.innerHTML = warns.join(`<br>`);
+      }
+    }
+
+    // =========================================================================
+    // MODULE 4: ARTICULADO Y DISTRITOS
+    // =========================================================================
+
+    function renderArticles() {
+      const searchEl = document.getElementById(`art-search`);
+      const topicEl = document.getElementById(`art-topic`);
+      const listEl = document.getElementById(`articles-list`);
+      const countEl = document.getElementById(`art-count-meta`);
+      if (!listEl) return;
+
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const topic = topicEl ? topicEl.value : `ALL`;
+
+      const filtered = ARTICLES_DATA.filter(function (a) {
+        if (topic !== `ALL` && a.topic !== topic) return false;
+        if (!q) return true;
+        return a.title.toLowerCase().includes(q) || a.summary.toLowerCase().includes(q) || a.details.join(` `).toLowerCase().includes(q);
+      });
+
+      if (countEl) countEl.textContent = filtered.length + ` capítulos normativos mostrados`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="figure-card">No se encontraron artículos para "${q}".</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(function (a) {
+        const bullets = a.details.map(function (d) { return `<li>${d}</li>`; }).join(``);
+        return `
+          <article class="article-card">
+            <div class="article-header">
+              <h3 class="article-title">${a.title}</h3>
+              <span class="dossier-pill">${a.badge}</span>
+            </div>
+            <p style="margin:0; font-weight:600; color:var(--secondary); font-size:0.92rem;">${a.summary}</p>
+            <ul style="margin:var(--space-xs) 0 0 0; padding-left:1.25rem; display:flex; flex-direction:column; gap:var(--space-xs); font-size:0.875rem;">
+              ${bullets}
+            </ul>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function renderDistricts() {
+      const box = document.getElementById(`districts-list`);
+      if (!box) return;
+      box.innerHTML = DISTRICTS_INFO.map(function (d) {
+        return `
+          <div class="spec-item">
+            <strong>${d.name}</strong>
+            <div style="font-family:var(--font-label); font-size:0.75rem; color:var(--tertiary); margin:4px 0;">${d.zones}</div>
+            <p style="margin:0; font-size:0.82rem; color:var(--on-surface-variant);">${d.note}</p>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // EXPORT & RESET
+    // =========================================================================
+
+    function exportDossierReport() {
+      const p = appState.param;
+      const pk = appState.park;
+      const report = [
+        `INFORME TÉCNICO DE CONSULTA — ORDENANZA N° 15.398-2026 (COS LUJÁN DE CUYO)`,
+        `==========================================================================`,
+        `1. PARÁMETROS URBANÍSTICOS SIMULADOS`,
+        `- Zona: ${p.zone}`,
+        `- Superficie terreno: ${p.area} m² | Frente: ${p.front} m | Sup. cubierta: ${p.covered} m²`,
+        `- Lote en esquina: ${p.corner ? `Sí` : `No`} | Art. 7° preexistente: ${p.preexisting ? `Sí` : `No`} | Vacío Urbano: ${p.vacant ? `Sí` : `No`}`,
+        `- FOS Máximo mostrado: ${document.getElementById(`out-fos-pct`) ? document.getElementById(`out-fos-pct`).textContent : ``} (${document.getElementById(`out-fos-m2`) ? document.getElementById(`out-fos-m2`).textContent : ``})`,
+        `- FOS Remanente: ${document.getElementById(`out-rem-m2`) ? document.getElementById(`out-rem-m2`).textContent : ``}`,
+        ``,
+        `2. ESTACIONAMIENTO CALCULADO (ART. 14°)`,
+        `- Régimen: ${pk.district} | Uso: ${pk.use} | Unidades: ${pk.units} | Sup. cubierta: ${pk.area} m²`,
+        `- Vehículos livianos exigidos: ${document.getElementById(`park-out-cars`) ? document.getElementById(`park-out-cars`).textContent : ``}`,
+        `- Movilidad reducida (PMR Ley 24.314): ${document.getElementById(`park-out-pmr`) ? document.getElementById(`park-out-pmr`).textContent : ``}`,
+        `- Bicicletas / Rodados: ${document.getElementById(`park-out-bikes`) ? document.getElementById(`park-out-bikes`).textContent : ``}`,
+        ``,
+        `Nota: Documento orientativo generado desde la Ordenanza N° 15.398-2026. No reemplaza el Informe de Uso del Suelo oficial.`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: report,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `consulta_cos_15398_2026.txt`
+        });
+        showToast(`Informe exportado`);
+      } else {
+        showToast(`Resumen preparado`);
+      }
+    }
+
+    function resetAllState(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar restablecer`;
+        window.setTimeout(function () {
+          if (btn) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Restablecer valores`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Restablecer valores`;
+      }
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      applyAllStateToDOM();
+      persistState();
+      showToast(`Valores restablecidos`);
+    }
+
+    function applyAllStateToDOM() {
+      const f = appState.usosFilter;
+      const setVal = function (id, val) { const el = document.getElementById(id); if (el) el.value = val; };
+      setVal(`usos-search`, f.search || ``);
+      setVal(`usos-district`, f.district || `ALL`);
+      populateZoneDropdown();
+      setVal(`usos-zone`, f.zone || `ALL`);
+      setVal(`usos-category`, f.category || `ALL`);
+      setVal(`usos-status`, f.status || `ALL`);
+      setVal(`usos-code-filter`, f.code || `ALL`);
+
+      applyParamToDOM();
+      applyParkToDOM();
+      switchModule(appState.activeModule || `usos`);
+      renderCondInspector();
+      renderUsosTable();
+      calculateParam();
+      calculatePark();
+      renderArticles();
+      renderDistricts();
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+
+    async function initApp() {
+      initUsosControls();
+      initParamControls();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, DEFAULT_STATE, saved);
+          }
+        } catch (err) {
+          // Use defaults
+        }
+      }
+
+      applyAllStateToDOM();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
